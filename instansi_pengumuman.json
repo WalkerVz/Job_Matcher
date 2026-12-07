@@ -1,0 +1,559 @@
+[
+  {
+    "instansi": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+    "singkatan": "Kemdiktisaintek",
+    "in_sscasn": false,
+    "folder_url": "https://drive.google.com/drive/folders/1fUL1WkdGlcQAlNu6GOy-07csWuh1gyRA",
+    "pdf_pages": 429,
+    "pdfs": [
+      {
+        "name": "PENGUMUMAN SELEKSI PENERIMAAN CPNS KEMDIKTISAINTEK TA 2026- FINAL.pdf",
+        "url": "https://drive.google.com/file/d/1lDUoYK6A4GPGvadAwzBx7yV0rBkGCczZ/view",
+        "size_mb": 5.24
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "4471/DST/A3/KP.01.00/2026",
+    "kepmenpanrb": "KepmenPANRB No. 635 Tahun 2026",
+    "portal_resmi": "https://osdm.kemdiktisaintek.go.id/pengadaan",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "Wawancara",
+      "Psikotes",
+      "Tes Kesehatan",
+      "Praktik Kerja/Mengajar"
+    ]
+  },
+  {
+    "instansi": "Kementerian Pendidikan Dasar dan Menengah",
+    "singkatan": "Kemendikdasmen",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1aOjLb75U7LEY30o9sbOjd0VfHZ9XmTwU",
+    "pdf_pages": 157,
+    "pdfs": [
+      {
+        "name": "Formasi CPNS Kemendikdasmen 2026.pdf",
+        "url": "https://drive.google.com/file/d/1_TLXkmjVIZUCiOIcfUv35L_yIOMnwdDc/view",
+        "size_mb": 1.23
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "26289/B/MDM.A/KP.01.01/2026",
+    "kepmenpanrb": "KepmenPANRB No. 635 Tahun 2026",
+    "ipk_min": "3.25",
+    "usia_ringkas": "18–35 tahun",
+    "portal_resmi": "https://casn.kemendikdasmen.go.id",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "Kesamaptaan",
+      "Tes Kesehatan",
+      "Praktik Kerja/Mengajar",
+      "Tes/Sertifikat Bahasa"
+    ]
+  },
+  {
+    "instansi": "Kementerian Kesehatan",
+    "singkatan": "Kemenkes",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1cfbifs9fwbkT3w3W0JN4slnfve72-7cq",
+    "pdf_pages": 21,
+    "pdfs": [
+      {
+        "name": "Kementrian kesehatan",
+        "url": "https://drive.google.com/file/d/1d47qGSASs8qwZIUjAN0H4bB4JRSwyqTY/view",
+        "size_mb": 0.27
+      }
+    ],
+    "text_extracted": true,
+    "tahapan_terdeteksi": [
+      "Psikotes",
+      "Tes Kesehatan"
+    ]
+  },
+  {
+    "instansi": "Kementerian Agama",
+    "singkatan": "Kemenag",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1pR2Y1s2ys0JsF8hcHTuPBw08wyuElrGL",
+    "pdf_pages": 7,
+    "pdfs": [
+      {
+        "name": "Lampiran II Pengumuman CPNS Tahun Anggaran 2026.pdf",
+        "url": "https://drive.google.com/file/d/19qKtUT-6aOvl7E21GfsW5Kmh_jNZdb1J/view",
+        "size_mb": 0.87
+      },
+      {
+        "name": "Pengumuman tentang Pengadaan Calon Pegawai Negeri Sipil Kementerian Agama Tahun Anggaran 2026.pdf",
+        "url": "https://drive.google.com/file/d/1Bln_FyXfY0A6gotJAgfIN49igFhW7_0s/view",
+        "size_mb": 3.21
+      }
+    ],
+    "text_extracted": false
+  },
+  {
+    "instansi": "Kementerian Kehutanan",
+    "singkatan": "Kemenhut",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/11c2fF12a63VO4H6SkjBMm_nXsfpnyEkj",
+    "pdf_pages": 19,
+    "pdfs": [
+      {
+        "name": "LAMPIRAN RINCIAN KEBUTUHAN CPNS KEMENHUT 2026.pdf",
+        "url": "https://drive.google.com/file/d/15qrXcOPh7Oz-VEaQ_QrGZt62FXEr1tcG/view",
+        "size_mb": 4.64
+      },
+      {
+        "name": "Pengumuman Pengadaan CPNS Kementerian Kehutanan TA 2026.pdf",
+        "url": "https://drive.google.com/file/d/19x31LDYRR-trd3wJIGBzlW9pUl3_wPLj/view",
+        "size_mb": 20.04
+      }
+    ],
+    "text_extracted": false
+  },
+  {
+    "instansi": "Badan Pengawasan Keuangan dan Pembangunan",
+    "singkatan": "BPKP",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1_QEeiFKRF7vgQFKNfBy15V3tfMexZEY_",
+    "pdf_pages": 6,
+    "pdfs": [
+      {
+        "name": "BPKP Lamp 1.pdf",
+        "url": "https://drive.google.com/file/d/1l853OW4LYJmT_KZmcbuE-O0gdDUTGbGD/view",
+        "size_mb": 0.22
+      },
+      {
+        "name": "BPKP lamp 2.pdf",
+        "url": "https://drive.google.com/file/d/1turKylm_CWh6C0WZsLqXao7GD6tL9zRZ/view",
+        "size_mb": 0.37
+      },
+      {
+        "name": "BPKP Pengumuman",
+        "url": "https://drive.google.com/file/d/12P1ME1g5JBiByWzME-7NdfW-lOlkGr2Y/view",
+        "size_mb": 1.33
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "KP.00.01/PENG-2/SU/02/2026",
+    "kepmenpanrb": "KepmenPANRB No. 640 Tahun 2026",
+    "ipk_min": "3.00",
+    "usia_ringkas": "18–35 tahun",
+    "portal_resmi": "https://rekrutmen.bpkp.go.id",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "SKB CAT BKN",
+      "Wawancara",
+      "Psikotes",
+      "Kesamaptaan"
+    ]
+  },
+  {
+    "instansi": "Kementerian Koperasi",
+    "singkatan": "Kemenkop",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/14vuflUTdp4z1Bw5oEfoKeXriuNO0qNnV",
+    "pdf_pages": 55,
+    "pdfs": [
+      {
+        "name": "KEMENKOP 2026.pdf",
+        "url": "https://drive.google.com/file/d/1c71bwvud1DgfTQoIOF9vZPpat6mVrCiw/view",
+        "size_mb": 0.67
+      },
+      {
+        "name": "Pengumuman_Seleksi_CalonPNS_2026.pdf",
+        "url": "https://drive.google.com/file/d/15GWWpZ9VcNSv6d8e4UDGc1U6JhlfAQOW/view",
+        "size_mb": 1.1
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "12 /Pum/SM.KOP/2026",
+    "kepmenpanrb": "KepmenPANRB No. 674 Tahun 2026",
+    "ipk_min": "2.75",
+    "usia_ringkas": "18–35 tahun",
+    "portal_resmi": "https://kop.go.id/",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "Kesamaptaan",
+      "Tes/Sertifikat Bahasa"
+    ]
+  },
+  {
+    "instansi": "Badan Gizi Nasional",
+    "singkatan": "BGN",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1IrWgz4cuYJe_iepShRU2JGIR9pfyD294",
+    "pdf_pages": 167,
+    "pdfs": [
+      {
+        "name": "DOC-20261129-WA0009.pdf",
+        "url": "https://drive.google.com/file/d/1BPq3DqCl7aCfTna-z2qgEsEyizceNSyj/view",
+        "size_mb": 1.84
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "001/PANSELNAS.BGN/ XI/2026",
+    "kepmenpanrb": "KepmenPANRB No. 651 Tahun 2026",
+    "tahapan_terdeteksi": [
+      "Psikotes",
+      "Tes Kesehatan"
+    ]
+  },
+  {
+    "instansi": "Mahkamah Agung RI",
+    "singkatan": "Mahkamah Agung",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1DRnim6lhF5RslgLWWUYpF1Fb9JjcBz9k",
+    "pdf_pages": 17,
+    "pdfs": [
+      {
+        "name": "Pengumuman Pengadaan PNS MA Tahun Anggaran 2026_signed.pdf",
+        "url": "https://drive.google.com/file/d/1afdm9LsDP8Ch7hNENVFfCFaZDaKkLyqp/view",
+        "size_mb": 0.33
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "34/SEK/PENG.KP1.1.2/XI/2026",
+    "kepmenpanrb": "KepmenPANRB No. 643 Tahun 2026",
+    "ipk_min": "3.00",
+    "tahapan_terdeteksi": [
+      "Psikotes",
+      "Kesamaptaan",
+      "Tes/Sertifikat Bahasa"
+    ]
+  },
+  {
+    "instansi": "Kementerian Pemuda dan Olahraga",
+    "singkatan": "Kemenpora",
+    "in_sscasn": false,
+    "folder_url": "https://drive.google.com/drive/folders/1HtylE-F1bLcLv_OXH7ppllOYWsjCOAIN",
+    "pdf_pages": 0,
+    "pdfs": [],
+    "text_extracted": false
+  },
+  {
+    "instansi": "Kejaksaan Republik Indonesia",
+    "singkatan": "Kejaksaan RI",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1sxwMIApExt39YIaES6t3-EjgrYy4pBfx",
+    "pdf_pages": 10,
+    "pdfs": [
+      {
+        "name": "formasi Kejaksaan 2026.pdf",
+        "url": "https://drive.google.com/file/d/1aIjBH4VcoH8MMUeaVMdLnmiKVqDt4HdV/view",
+        "size_mb": 2.52
+      },
+      {
+        "name": "Salinan Formasi KEJAKSAAN RI.pdf",
+        "url": "https://drive.google.com/file/d/1ydEgsFp_0VGu9TIooV50-McBhgKq7lvq/view",
+        "size_mb": 1.24
+      }
+    ],
+    "text_extracted": false
+  },
+  {
+    "instansi": "Badan Pusat Statistik",
+    "singkatan": "BPS",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1Ol83s2SpTItgvuRhEUmBSbrKvrOR6jmh",
+    "pdf_pages": 9,
+    "pdfs": [
+      {
+        "name": "Lampiran-Rincian-Alokasi-Kebutuhan-CPNS-BPS-TA-2026.pdf",
+        "url": "https://drive.google.com/file/d/1klUmoAnnEmVfawGJ40ztZcH8ZiP4LQaw/view",
+        "size_mb": 1.59
+      },
+      {
+        "name": "Penerimaan CPNS 2026 Badan Pusat Statistik (BPS).pdf",
+        "url": "https://drive.google.com/file/d/1VMv-RpuI02JYE5mheZkJaV9-n5vq9ikc/view",
+        "size_mb": 0.8
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "B -2/02000/KP.100 /2026",
+    "kepmenpanrb": "KepmenPANRB No. 644 Tahun 2026",
+    "ipk_min": "2.75",
+    "usia_ringkas": "18–35 tahun",
+    "jadwal_pendaftaran": "30 November 2026 s.d. 9 Desember 2026",
+    "portal_resmi": "http://www.bps.go.id",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "Kesamaptaan"
+    ]
+  },
+  {
+    "instansi": "Badan Pemeriksa Keuangan",
+    "singkatan": "BPK",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1rjE83uu5PEnx2nI9nrKyiTDjujt3jefp",
+    "pdf_pages": 38,
+    "pdfs": [
+      {
+        "name": "Formasi BPK",
+        "url": "https://drive.google.com/file/d/13RfZaFvCuLsr8YYbbzi3EVIHKrz7MwcL/view",
+        "size_mb": 1.11
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "01/B/S.Peng/ SETJEN /KPG.0 2.01/11/2026",
+    "kepmenpanrb": "KepmenPANRB No. 674 Tahun 2026",
+    "ipk_min": "3.00",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "SKB CAT BKN",
+      "Wawancara",
+      "Psikotes",
+      "Kesamaptaan"
+    ]
+  },
+  {
+    "instansi": "Kementerian Kelautan dan Perikanan",
+    "singkatan": "KKP",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1r7jsRAF36mXF8n9-B0uI6SiFYbOgibga",
+    "pdf_pages": 88,
+    "pdfs": [
+      {
+        "name": "Salinan Kementerian Kelautan dan Perikanan (KKP) 2026.pdf",
+        "url": "https://drive.google.com/file/d/12V02BNjK5wI-CeLpAC8dBqXrH3_yDduU/view",
+        "size_mb": 2.04
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "B.1389/SJ/KP.310/XI/2026",
+    "kepmenpanrb": "KepmenPANRB No. 674 Tahun 2026",
+    "usia_ringkas": "18–35 tahun",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "SKB CAT BKN",
+      "Kesamaptaan",
+      "Tes Kesehatan",
+      "Tes/Sertifikat Bahasa"
+    ]
+  },
+  {
+    "instansi": "Kementerian Hukum",
+    "singkatan": "Kemenkum",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1kYIHvfeeHO48PEERksWb42sdDQ3hMiK0",
+    "pdf_pages": 17,
+    "pdfs": [
+      {
+        "name": "KEMENTRIAN HUKUM.PDF",
+        "url": "https://drive.google.com/file/d/19fSX884Bk-WKJxeJVeYiA7J28Lia6WD2/view",
+        "size_mb": 1.43
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "SEK. 2-KP.02.01 -326",
+    "ipk_min": "2.75",
+    "usia_ringkas": "18–35 tahun",
+    "portal_resmi": "https://casn.kemenkum.go.id",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "Kesamaptaan"
+    ]
+  },
+  {
+    "instansi": "Kementerian Imigrasi dan Pemasyarakatan",
+    "singkatan": "Kemenimipas",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1sDuPlNlFyEbqiPAx32tnMZ_xRO2Dlie7",
+    "pdf_pages": 513,
+    "pdfs": [
+      {
+        "name": "Kementerian IMIPAS 2026.pdf",
+        "url": "https://drive.google.com/file/d/1qPxHx-4axs3WG5rNRJewUTgIWzJpgb-S/view",
+        "size_mb": 162.56
+      }
+    ],
+    "text_extracted": false
+  },
+  {
+    "instansi": "Kementerian Hak Asasi Manusia",
+    "singkatan": "Kemenham",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1hN_7ea-7o6AkbvMjsQFmH-OBlF0-wqVM",
+    "pdf_pages": 16,
+    "pdfs": [
+      {
+        "name": "Pengumuman Pengadaan CPNS Kementerian HAM TA 2026.pdf",
+        "url": "https://drive.google.com/file/d/1Ehnni06O4i89ivkWWGq88wcYbjzRcVqZ/view",
+        "size_mb": 0.99
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "SEK-1143.KP.02.01",
+    "kepmenpanrb": "KepmenPANRB No. 674 Tahun 2026",
+    "ipk_min": "2.75",
+    "usia_ringkas": "18–35 tahun",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "Wawancara",
+      "Kesamaptaan",
+      "Tes Kesehatan",
+      "Praktik Kerja/Mengajar"
+    ]
+  },
+  {
+    "instansi": "Badan Intelijen Negara",
+    "singkatan": "BIN",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/19CncrFss9Z0ahvMQnJJARBtakw8I8FcH",
+    "pdf_pages": 9,
+    "pdfs": [
+      {
+        "name": "Formasi BIN.pdf",
+        "url": "https://drive.google.com/file/d/12Cvek90Owei6r4NSH3mf1c_oheJ2xs-N/view",
+        "size_mb": 1.67
+      },
+      {
+        "name": "PDF Pengumuman CPNS 2026 BIN.pdf",
+        "url": "https://drive.google.com/file/d/1VHpQsCXHld0D0k7W3lBV2_ywEQ1sM_sQ/view",
+        "size_mb": 0.74
+      }
+    ],
+    "text_extracted": true,
+    "kepmenpanrb": "KepmenPANRB No. 674 Tahun 2026",
+    "ipk_min": "3.30",
+    "portal_resmi": "https://www.bin.go.id",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "Wawancara",
+      "Psikotes",
+      "Kesamaptaan",
+      "Tes Kesehatan"
+    ]
+  },
+  {
+    "instansi": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+    "singkatan": "Kemendukbangga/BKKBN",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/16CAjO8biv5bnFGMlPsq7wDEb5c0D5fdv",
+    "pdf_pages": 12,
+    "pdfs": [
+      {
+        "name": "1. Pelaksanaan Seleksi Pengadaan Calon Pegawai Negeri Sipil Kementerian Kependudukan dan Pembangunan Keluarga-Badan Kependudukan dan Keluarga Berencana Nasional Tahun Anggaran 2026.pdf",
+        "url": "https://drive.google.com/file/d/1XZufvYEPHsSdhQTTkB5oAJ6Ze-tEtTvY/view",
+        "size_mb": 1.02
+      },
+      {
+        "name": "2. Lampiran I - Formasi Jabatan dan Kualifikasi Pendidikan.pdf",
+        "url": "https://drive.google.com/file/d/1AqFOVAfTDnCCaAU8_Eh3uYzk8h8SBUab/view",
+        "size_mb": 0.41
+      },
+      {
+        "name": "3. Lampiran II - Rincian Formasi 2026.pdf",
+        "url": "https://drive.google.com/file/d/1V_qBCsFrEvKqGGFe5wXRjnolglqf5LiR/view",
+        "size_mb": 0.09
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "7608/KP.02.02/B4/2026",
+    "kepmenpanrb": "KepmenPANRB No. 650 tahun 2026",
+    "ipk_min": "3.00",
+    "usia_ringkas": "18–35 tahun",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "Kesamaptaan",
+      "Tes/Sertifikat Bahasa"
+    ]
+  },
+  {
+    "instansi": "Kementerian Luar Negeri",
+    "singkatan": "Kemlu",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1Mkz8YgPT8CMZp3itGeoqUQQCyLrH73dX",
+    "pdf_pages": 26,
+    "pdfs": [
+      {
+        "name": "00006-PENGUMUMAN PEMBUKAAN SELEKSI PENGADAAN CPNS KEMLU TA 2026-signed.pdf",
+        "url": "https://drive.google.com/file/d/1xlxyZSqRgZ91zDUk5_6xakx7cismeAi_/view",
+        "size_mb": 1.92
+      }
+    ],
+    "text_extracted": false
+  },
+  {
+    "instansi": "Kementerian Keuangan",
+    "singkatan": "Kemenkeu",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1W6Q8K0TkrFd-wCwx6bZrFHznIHgAexpF",
+    "pdf_pages": 39,
+    "pdfs": [
+      {
+        "name": "Kementrian keuangan",
+        "url": "https://drive.google.com/file/d/1vn7PfuN3C59IWxrW3UsxQ0UIxDbr_GAq/view",
+        "size_mb": 17.22
+      }
+    ],
+    "text_extracted": false
+  },
+  {
+    "instansi": "Kementerian Pertanian",
+    "singkatan": "Kementan",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1AmjnbafHXuGm1AjJxrhtzQqtVMRrQXHN",
+    "pdf_pages": 17,
+    "pdfs": [
+      {
+        "name": "Pengumuman CPNS Kementerian Pertanian.pdf",
+        "url": "https://drive.google.com/file/d/1L-zzUPzOI8LMyKChp9SJoTxcHld0Pgb3/view",
+        "size_mb": 1.36
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "B-3728/KP.110/A2/11/2026",
+    "kepmenpanrb": "KepmenPANRB No. 656 Tahun 2026",
+    "ipk_min": "3.00",
+    "usia_ringkas": "18–35 tahun",
+    "portal_resmi": "https://pertanian.go.id",
+    "tahapan_terdeteksi": [
+      "Kesamaptaan",
+      "Tes Kesehatan"
+    ]
+  },
+  {
+    "instansi": "Badan Siber dan Sandi Negara",
+    "singkatan": "BSSN",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1qLvEtwpNysByfOe3xepgzIJmb3bS2Xtt",
+    "pdf_pages": 14,
+    "pdfs": [
+      {
+        "name": "BADAN SIBER DAN SANDI NEGARA",
+        "url": "https://drive.google.com/file/d/1i4YPxBPQXA4HmqDTUWFkjUNAnPBh9GY1/view",
+        "size_mb": 1.17
+      }
+    ],
+    "text_extracted": true,
+    "nomor_pengumuman": "PENG.102/BSSN/SU/KP.02.01/11/2026",
+    "usia_ringkas": "18–35 tahun",
+    "portal_resmi": "https://bssn.go.id",
+    "tahapan_terdeteksi": [
+      "SKD CAT BKN",
+      "Kesamaptaan",
+      "Tes Kesehatan",
+      "Tes/Sertifikat Bahasa"
+    ]
+  },
+  {
+    "instansi": "Kepolisian Negara",
+    "singkatan": "Polri",
+    "in_sscasn": true,
+    "folder_url": "https://drive.google.com/drive/folders/1K40fX9ngIn3Hy4Mxifo2WSD7wabshPnP",
+    "pdf_pages": 131,
+    "pdfs": [
+      {
+        "name": "CPNS POLRI T. A. 2026.pdf",
+        "url": "https://drive.google.com/file/d/1AUgT8REiLUIA5eBDZPw-UDMhbVvWHzA5/view",
+        "size_mb": 4.68
+      },
+      {
+        "name": "CPNS Polri.pdf",
+        "url": "https://drive.google.com/file/d/1fKKWxUht0n_vk6f_nphMmRXJ385YX9v8/view",
+        "size_mb": 69.93
+      }
+    ],
+    "text_extracted": false
+  }
+]

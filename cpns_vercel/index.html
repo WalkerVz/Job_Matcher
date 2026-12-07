@@ -1,0 +1,3148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CPNS 2026" />
+  <meta name="theme-color" content="#1270a0" id="meta-theme-color" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>CPNS Nasional 2026 — Pencarian &amp; Analisis Formasi</title>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('cpns_2026_theme');
+        if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      } catch(e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --primary: #1270a0;
+      --primary-dark: #0d5a82;
+      --accent: #f59e0b;
+      --accent2: #10b981;
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --tag-bg: #dbeafe;
+      --tag-text: #1e40af;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: calc(68px + env(safe-area-inset-bottom));
+    }
+
+    /* ───── TOP BAR ───── */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #1a85c0 100%);
+      color: white;
+      padding: 0 max(1.5rem, env(safe-area-inset-right)) 0 max(1.5rem, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      min-height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    }
+    header .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      min-width: 0;
+    }
+    header .logo span { font-weight: 400; opacity: .8; font-size: .95rem; }
+    .header-right { display: flex; align-items: center; gap: .5rem; }
+    .btn-theme {
+      border: 1px solid rgba(255,255,255,.32);
+      background: rgba(255,255,255,.14);
+      color: white;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: .95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background .15s;
+    }
+    .btn-theme:hover { background: rgba(255,255,255,.26); }
+    .btn-install {
+      display: none;
+      align-items: center;
+      gap: .35rem;
+      background: #fbbf24;
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: .36rem .78rem;
+      font-size: .78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,.18);
+    }
+    .btn-install.show { display: inline-flex; }
+    .last-update { font-size: .78rem; opacity: .85; white-space: nowrap; }
+
+    /* ───── BANNER ───── */
+    .profile-banner {
+      background: linear-gradient(135deg, #0d5a82 0%, #1270a0 60%, #1a85c0 100%);
+      color: white;
+      padding: 1.4rem 1.5rem 2rem;
+    }
+    .profile-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.85rem;
+      border: 3px solid rgba(255,255,255,.4);
+      flex-shrink: 0;
+    }
+    .profile-info { flex: 1; min-width: 0; }
+    .profile-info h2 { font-size: 1.25rem; font-weight: 700; }
+    .profile-info p { opacity: .88; font-size: .88rem; margin-top: .2rem; }
+    .profile-tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+    .profile-tag {
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 20px;
+      padding: .22rem .7rem;
+      font-size: .78rem;
+      font-weight: 500;
+    }
+
+    /* ───── STAT CARDS ───── */
+    .stats-row {
+      max-width: 1240px;
+      margin: -1.2rem auto 0;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: .9rem;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 12px;
+      padding: .95rem 1.15rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+      border-left: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: .2rem;
+    }
+    .stat-card.green  { border-color: var(--accent2); }
+    .stat-card.amber  { border-color: var(--accent); }
+    .stat-card .num   { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
+    .stat-card.green .num  { color: var(--accent2); }
+    .stat-card.amber .num  { color: #d97706; }
+    .stat-card .label { font-size: .76rem; color: var(--muted); font-weight: 600; }
+
+    /* ───── MAIN LAYOUT ───── */
+    .main {
+      max-width: 1240px;
+      margin: 1.35rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 295px minmax(0, 1fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+    .main > main,
+    .filter-panel,
+    .panel-card,
+    .job-card {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .mobile-filter-toggle {
+      display: none;
+      width: 100%;
+      padding: .8rem 1rem;
+      background: white;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      color: var(--primary);
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(18,112,160,.08);
+      min-height: 46px;
+    }
+    .mobile-filter-toggle .chevron { transition: transform .2s; font-size: .85rem; }
+    .mobile-filter-toggle.open .chevron { transform: rotate(180deg); }
+
+    /* ───── FILTER PANEL ───── */
+    .filter-panel {
+      background: white;
+      border-radius: 14px;
+      padding: 1.15rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      height: fit-content;
+      position: sticky;
+      top: 70px;
+    }
+    .filter-panel h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: .9rem;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .filter-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: .82rem;
+    }
+    .filter-group { margin-bottom: 0; }
+    .filter-group label {
+      display: block;
+      font-size: .74rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: .32rem;
+    }
+    .filter-group input,
+    .filter-group select {
+      width: 100%;
+      padding: .48rem .72rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: .88rem;
+      outline: none;
+      background: white;
+      color: var(--text);
+      transition: border-color .15s;
+    }
+    .filter-group input:focus,
+    .filter-group select:focus {
+      border-color: var(--primary);
+    }
+    .combo-wrap {
+      position: relative;
+    }
+    .combo-wrap input {
+      padding-right: 4.2rem !important;
+    }
+    .combo-controls {
+      position: absolute;
+      right: .35rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: .15rem;
+    }
+    .combo-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-size: .85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .combo-btn:hover { background: #f1f5f9; color: var(--text); }
+    .combo-clear { display: none; font-size: .8rem; }
+    .combo-clear.show { display: inline-flex; }
+    .combo-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      max-height: 250px;
+      overflow-y: auto;
+      background: white;
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(15,23,42,.16);
+      z-index: 350;
+      display: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .combo-menu.open { display: block; }
+    .combo-item {
+      padding: .55rem .75rem;
+      font-size: .84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      border-bottom: 1px solid #f1f5f9;
+      min-height: 40px;
+    }
+    .combo-item:last-child { border-bottom: none; }
+    .combo-item:hover,
+    .combo-item.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .combo-cnt {
+      font-size: .74rem;
+      color: var(--muted);
+      background: #f1f5f9;
+      border-radius: 999px;
+      padding: .1rem .45rem;
+      flex-shrink: 0;
+    }
+    .combo-empty {
+      padding: .7rem .75rem;
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    .filter-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .5rem;
+      margin-top: .95rem;
+    }
+    .btn-apply {
+      padding: .62rem .9rem;
+      min-height: 44px;
+      background: var(--primary);
+      border: none;
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: white;
+      transition: background .15s;
+    }
+    .btn-apply:hover { background: var(--primary-dark); }
+    .btn-reset {
+      padding: .62rem .9rem;
+      min-height: 44px;
+      background: var(--border);
+      border: none;
+      border-radius: 8px;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background .15s;
+    }
+    .btn-reset:hover { background: #cbd5e1; color: var(--text); }
+
+    /* ───── VIEW TABS ───── */
+    .view-tabs {
+      display: flex;
+      gap: .45rem;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      padding-bottom: .2rem;
+      -webkit-overflow-scrolling: touch;
+    }
+    .view-tab {
+      border: 1.5px solid var(--border);
+      background: white;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: .5rem .9rem;
+      font-size: .84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      transition: all .15s;
+      min-height: 40px;
+    }
+    .view-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .view-tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .tab-pill {
+      background: rgba(0,0,0,.12);
+      border-radius: 999px;
+      padding: .08rem .45rem;
+      font-size: .74rem;
+    }
+    .view-tab.active .tab-pill {
+      background: rgba(255,255,255,.24);
+      color: white;
+    }
+
+    /* ───── RESULTS HEADER ───── */
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: .9rem;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .results-header h3 { font-size: 1rem; font-weight: 700; }
+    .results-header .count {
+      background: var(--primary);
+      color: white;
+      border-radius: 20px;
+      padding: .2rem .75rem;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .sort-select {
+      padding: .45rem .75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: .85rem;
+      outline: none;
+      cursor: pointer;
+      background: white;
+      color: var(--text);
+    }
+
+    /* ───── JOB CARDS ───── */
+    #job-list { display: flex; flex-direction: column; gap: .85rem; }
+
+    .job-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.05rem 1.25rem;
+      box-shadow: 0 1px 6px rgba(0,0,0,.07);
+      border: 1.5px solid transparent;
+      transition: border-color .15s, box-shadow .15s, transform .15s;
+      cursor: pointer;
+      position: relative;
+    }
+    .job-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 16px rgba(18,112,160,.12);
+      transform: translateY(-1px);
+    }
+    .job-card.match-high { border-left: 4px solid var(--accent2); }
+    .job-card.is-compared { border-color: var(--primary); background: #f8fbff; }
+
+    .job-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .job-title {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .job-badges {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .job-quota {
+      background: var(--primary);
+      color: white;
+      border-radius: 8px;
+      padding: .22rem .65rem;
+      font-size: .8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .job-quota.big { background: var(--accent2); }
+
+    .job-instansi {
+      font-size: .85rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: .3rem;
+    }
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .38rem;
+      margin-top: .58rem;
+    }
+    .meta-tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border-radius: 6px;
+      padding: .16rem .52rem;
+      font-size: .74rem;
+      font-weight: 500;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    .meta-tag.lokasi { background: #f0fdf4; color: #166534; }
+    .meta-tag.usia   { background: #fff7ed; color: #9a3412; }
+    .meta-tag.gaji   { background: #faf5ff; color: #6b21a8; font-weight: 600; }
+    .meta-tag.comp-low  { background: #dcfce7; color: #15803d; font-weight: 700; }
+    .meta-tag.comp-mid  { background: #fef9c3; color: #854d0e; font-weight: 600; }
+    .meta-tag.comp-high { background: #fee2e2; color: #991b1b; font-weight: 600; }
+    .meta-tag.req-easy  { background: #ecfeff; color: #0e7490; font-weight: 600; }
+    .meta-tag.req-warn  { background: #fff1f2; color: #be123c; font-weight: 600; }
+    .meta-tag.req-info  { background: #f1f5f9; color: #334155; }
+
+    .job-pend {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: .5rem;
+      line-height: 1.4;
+    }
+    .job-pend strong { color: var(--text); }
+
+    .job-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-top: .7rem;
+      padding-top: .6rem;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+    .action-btns {
+      display: flex;
+      gap: .45rem;
+      flex-wrap: wrap;
+    }
+    .card-btn {
+      border: 1.5px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 8px;
+      padding: .32rem .68rem;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      transition: all .15s;
+      min-height: 34px;
+    }
+    .card-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .card-btn.fav-on { background: #fef9c3; border-color: #f59e0b; color: #92400e; }
+    .card-btn.cmp-on { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
+    .detail-hint { font-size: .76rem; color: var(--muted); font-weight: 600; }
+
+    .match-badge {
+      font-size: .72rem;
+      font-weight: 700;
+      padding: .22rem .6rem;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .match-badge.sedang { background: #fef9c3; color: #854d0e; }
+    .match-badge.baru   { background: #dbeafe; color: #1d4ed8; }
+
+    /* ───── ANALYTICS & CHANGELOG PANELS ───── */
+    .panel-card {
+      background: white;
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+      margin-bottom: 1rem;
+    }
+    .panel-card h4 {
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: .35rem;
+    }
+    .panel-sub {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: .9rem;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .83rem;
+      min-width: 560px;
+    }
+    table.data-table th,
+    table.data-table td {
+      padding: .62rem .65rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.data-table th {
+      font-size: .73rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      background: #f8fafc;
+      font-weight: 700;
+    }
+    table.data-table tr.clickable:hover {
+      background: #f0f9ff;
+      cursor: pointer;
+    }
+    .num-cell { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .chg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+    .chg-box {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: .75rem .9rem;
+      background: #f8fafc;
+    }
+    .chg-box strong { display: block; font-size: 1.35rem; color: var(--primary); }
+    .chg-box span { font-size: .76rem; color: var(--muted); font-weight: 600; }
+
+    /* ───── PENGUMUMAN INSTANSI ───── */
+    .peng-toolbar {
+      display: flex; flex-wrap: wrap; gap: .6rem; align-items: center;
+      margin-bottom: .9rem;
+    }
+    .peng-search {
+      flex: 1 1 240px; padding: .58rem .85rem; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: .88rem; background: var(--card); color: var(--text);
+    }
+    .peng-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: .85rem;
+    }
+    .peng-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .55rem;
+      box-shadow: var(--shadow);
+    }
+    .peng-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
+    .peng-title { font-size: .95rem; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .peng-sub { font-size: .76rem; color: var(--muted); font-weight: 600; }
+    .peng-meta { font-size: .8rem; color: var(--text); display: flex; flex-direction: column; gap: .28rem; }
+    .peng-meta div strong { color: var(--muted); font-weight: 700; }
+    .peng-tags { display: flex; flex-wrap: wrap; gap: .32rem; }
+    .peng-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .4rem; border-top: 1px dashed var(--border); }
+    .peng-btn {
+      display: inline-flex; align-items: center; gap: .3rem;
+      padding: .38rem .68rem; border-radius: 8px; font-size: .76rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; border: 1.5px solid var(--border);
+      background: var(--card); color: var(--text);
+    }
+    .peng-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .peng-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .peng-btn.primary:hover { filter: brightness(1.06); color: #fff; }
+    .peng-banner {
+      background: var(--card); border: 1.5px solid var(--primary); border-radius: var(--radius);
+      padding: .85rem 1rem; margin-bottom: .9rem; display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: .7rem; box-shadow: var(--shadow);
+    }
+
+    /* ───── FLOATING COMPARE BAR ───── */
+    .compare-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(.85rem, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(720px, calc(100% - 1.5rem));
+      background: #0f172a;
+      color: white;
+      border-radius: 14px;
+      padding: .72rem 1rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      z-index: 250;
+      box-shadow: 0 10px 30px rgba(15,23,42,.35);
+      flex-wrap: wrap;
+    }
+    .compare-bar.open { display: flex; }
+    .compare-bar-info { font-size: .85rem; font-weight: 600; }
+    .compare-bar-actions { display: flex; gap: .5rem; }
+    .btn-cmp-go {
+      background: var(--accent2);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: .48rem .9rem;
+      font-size: .84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cmp-clear {
+      background: rgba(255,255,255,.14);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: .48rem .75rem;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ───── PAGINATION ───── */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      padding: .4rem .9rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      font-size: .85rem;
+      font-weight: 600;
+      transition: all .15s;
+    }
+    .page-btn:hover, .page-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .page-btn:disabled { opacity: .4; cursor: default; }
+
+    /* ───── DETAIL & COMPARE MODALS ───── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      position: relative;
+    }
+    .modal.wide { max-width: 980px; }
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--border);
+      border: none;
+      border-radius: 50%;
+      width: 34px; height: 34px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 800; color: var(--primary); padding-right: 2.2rem; }
+    .modal-section { margin-top: 1rem; }
+    .modal-section h4 { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: .4rem; }
+    .modal-section p, .modal-section li { font-size: .87rem; line-height: 1.55; color: var(--text); }
+    .modal-section ul { padding-left: 1.2rem; }
+    .modal-section li { margin-bottom: .35rem; }
+    .modal-actions {
+      display: flex;
+      gap: .6rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-daftar {
+      display: block;
+      width: 100%;
+      margin-top: 1rem;
+      padding: .8rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background .15s;
+    }
+    .btn-daftar:hover { background: var(--primary-dark); }
+
+    /* ───── EMPTY STATE ───── */
+    .empty {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--muted);
+      background: white;
+      border-radius: 12px;
+    }
+    .empty .icon { font-size: 2.5rem; margin-bottom: .4rem; }
+    .empty p { font-size: .92rem; }
+
+    /* ───── FOOTER ───── */
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem calc(2rem + env(safe-area-inset-bottom));
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    /* ───── RESPONSIVE: TABLET & IPAD (<= 1024px) ───── */
+    @media (max-width: 1024px) {
+      .main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+        margin: 1.1rem auto;
+      }
+      .mobile-filter-toggle { display: flex; }
+      .filter-panel {
+        position: static;
+        display: none;
+        padding: 1rem;
+      }
+      .filter-panel.open { display: block; }
+      .filter-panel h3 { display: none; }
+      .filter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-group input,
+      .filter-group select,
+      .sort-select {
+        font-size: 16px;
+        min-height: 44px;
+      }
+      .page-btn, .btn-reset, .card-btn, .view-tab { min-height: 42px; }
+    }
+
+    /* ───── RESPONSIVE: MOBILE & IPHONE (<= 640px) ───── */
+    @media (max-width: 640px) {
+      header {
+        padding: max(.5rem, env(safe-area-inset-top)) .9rem .5rem;
+        height: auto;
+      }
+      header .logo { font-size: 1rem; white-space: nowrap; }
+      header .logo span { display: none; }
+      .header-right { gap: .4rem; flex-shrink: 0; }
+      .last-update { display: none; }
+      .btn-install { padding: .34rem .68rem; font-size: .74rem; }
+      .profile-banner { padding: 1rem .9rem 1.75rem; }
+      .profile-inner { gap: .8rem; align-items: flex-start; flex-wrap: nowrap; }
+      .avatar { width: 48px; height: 48px; font-size: 1.35rem; border-width: 2px; }
+      .profile-info h2 { font-size: 1.02rem; line-height: 1.3; }
+      .profile-info p { font-size: .78rem; line-height: 1.4; }
+      .profile-tag { font-size: .7rem; padding: .18rem .52rem; }
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .6rem;
+        padding: 0 .8rem;
+        margin-top: -1rem;
+      }
+      .stat-card { padding: .7rem .85rem; border-radius: 10px; }
+      .stat-card .num { font-size: 1.3rem; }
+      .stat-card .label { font-size: .7rem; }
+      .main { padding: 0 .8rem; margin: .95rem auto; }
+      .filter-fields { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+      .view-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .45rem;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+      .view-tab {
+        justify-content: center;
+        padding: .45rem .5rem;
+        font-size: .78rem;
+        white-space: normal;
+        text-align: center;
+      }
+      .view-tab:last-child {
+        grid-column: 1 / -1;
+      }
+      .results-header { flex-direction: column; align-items: stretch; gap: .6rem; }
+      .results-header h3 { display: flex; align-items: center; justify-content: space-between; font-size: .95rem; }
+      .sort-select { width: 100%; }
+      .job-card { padding: .9rem .95rem; border-radius: 12px; }
+      .job-top { flex-direction: column; gap: .45rem; }
+      .job-title { font-size: .9rem; overflow-wrap: anywhere; }
+      .job-badges { justify-content: flex-start; width: 100%; }
+      .job-instansi, .job-pend, .meta-tag { overflow-wrap: anywhere; }
+      .meta-tag { font-size: .71rem; }
+      .detail-hint { display: none; }
+      .panel-card { padding: .95rem .9rem; }
+      .pagination { gap: .35rem; }
+      .page-btn { padding: .45rem .7rem; font-size: .8rem; }
+      .compare-bar {
+        width: calc(100% - 1rem);
+        padding: .65rem .8rem;
+      }
+      .compare-bar-info { font-size: .8rem; }
+      .modal-overlay { padding: 0; align-items: flex-end; }
+      .modal, .modal.wide {
+        max-width: 100%;
+        width: 100%;
+        max-height: 90dvh;
+        border-radius: 18px 18px 0 0;
+        padding: 1.2rem 1rem calc(1.4rem + env(safe-area-inset-bottom));
+        -webkit-overflow-scrolling: touch;
+      }
+      .modal-close { width: 38px; height: 38px; top: .85rem; right: .85rem; }
+      .modal-title { font-size: 1rem; padding-right: 2.6rem; overflow-wrap: anywhere; }
+      .modal-section p, .modal-section li { font-size: .83rem; overflow-wrap: anywhere; }
+      .btn-daftar { min-height: 48px; }
+    }
+
+    /* ───── DARK MODE ───── */
+    [data-theme="dark"] {
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #fbbf24;
+      --accent2: #34d399;
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #263244;
+      --tag-bg: #1e3a5f;
+      --tag-text: #93c5fd;
+    }
+    [data-theme="dark"] header {
+      background: linear-gradient(135deg, #082f49 0%, #0c4a6e 100%);
+      border-bottom: 1px solid #1e3a5f;
+    }
+    [data-theme="dark"] .profile-banner {
+      background: linear-gradient(135deg, #09253b 0%, #0c3b5e 65%, #0e4a73 100%);
+    }
+    [data-theme="dark"] .stat-card,
+    [data-theme="dark"] .filter-panel,
+    [data-theme="dark"] .job-card,
+    [data-theme="dark"] .panel-card,
+    [data-theme="dark"] .view-tab,
+    [data-theme="dark"] .sort-select,
+    [data-theme="dark"] .page-btn,
+    [data-theme="dark"] .card-btn,
+    [data-theme="dark"] .modal,
+    [data-theme="dark"] .combo-menu,
+    [data-theme="dark"] .mobile-filter-toggle,
+    [data-theme="dark"] .empty {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .stat-card,
+    [data-theme="dark"] .filter-panel,
+    [data-theme="dark"] .job-card,
+    [data-theme="dark"] .panel-card {
+      box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    [data-theme="dark"] .filter-group input,
+    [data-theme="dark"] .filter-group select {
+      background: #0f172a;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .btn-reset,
+    [data-theme="dark"] .modal-close {
+      background: #1e293b;
+      color: #cbd5e1;
+    }
+    [data-theme="dark"] .btn-reset:hover,
+    [data-theme="dark"] .modal-close:hover { background: #334155; }
+    [data-theme="dark"] .btn-apply { background: #0284c7; color: white; }
+    [data-theme="dark"] .btn-apply:hover { background: #0369a1; }
+    [data-theme="dark"] .view-tab.active,
+    [data-theme="dark"] .page-btn.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: white;
+    }
+    [data-theme="dark"] .job-card.is-compared {
+      background: #16243b;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .job-quota { background: #0284c7; }
+    [data-theme="dark"] .job-quota.big { background: #059669; }
+    [data-theme="dark"] .meta-tag.lokasi { background: #064e3b; color: #6ee7b7; }
+    [data-theme="dark"] .meta-tag.usia   { background: #431407; color: #fdba74; }
+    [data-theme="dark"] .meta-tag.gaji   { background: #3b0764; color: #d8b4fe; }
+    [data-theme="dark"] .meta-tag.comp-low  { background: #064e3b; color: #6ee7b7; }
+    [data-theme="dark"] .meta-tag.comp-mid  { background: #422006; color: #fde047; }
+    [data-theme="dark"] .meta-tag.comp-high { background: #450a0a; color: #fca5a5; }
+    [data-theme="dark"] .meta-tag.req-easy  { background: #083344; color: #67e8f9; }
+    [data-theme="dark"] .meta-tag.req-warn  { background: #4c0519; color: #fda4af; }
+    [data-theme="dark"] .meta-tag.req-info  { background: #1e293b; color: #cbd5e1; }
+    [data-theme="dark"] .card-btn.fav-on { background: #422006; border-color: #f59e0b; color: #fde047; }
+    [data-theme="dark"] .card-btn.cmp-on { background: #0c4a6e; border-color: #38bdf8; color: #bae6fd; }
+    [data-theme="dark"] .combo-item { border-bottom-color: #1e293b; }
+    [data-theme="dark"] .combo-item:hover,
+    [data-theme="dark"] .combo-item.active { background: #1e293b; color: var(--primary); }
+    [data-theme="dark"] .combo-cnt { background: #1e293b; color: #cbd5e1; }
+    [data-theme="dark"] .combo-btn:hover { background: #1e293b; color: var(--text); }
+    [data-theme="dark"] table.data-table th { background: #0f172a; color: var(--muted); }
+    [data-theme="dark"] table.data-table tr.clickable:hover { background: #1e293b; }
+    [data-theme="dark"] .chg-box { background: #0f172a; border-color: var(--border); }
+    [data-theme="dark"] .compare-bar { background: #020617; border: 1px solid #334155; }
+
+    /* ───── EXAM CALCULATOR ───── */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 640px) {
+      .calc-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .calc-res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: .75rem;
+      margin-top: .9rem;
+    }
+    .calc-status {
+      margin-top: .85rem;
+      padding: .75rem .95rem;
+      border-radius: 10px;
+      font-size: .86rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .calc-status.pass { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .calc-status.fail { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    [data-theme="dark"] .calc-status.pass { background: #064e3b; color: #6ee7b7; border-color: #059669; }
+    [data-theme="dark"] .calc-status.fail { background: #450a0a; color: #fca5a5; border-color: #dc2626; }
+
+    /* ───── NOTES & CHECKLIST ───── */
+    .note-preview {
+      margin-top: .5rem;
+      padding: .42rem .65rem;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: .78rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    [data-theme="dark"] .note-preview {
+      background: #422006;
+      border-color: #b45309;
+      color: #fde68a;
+    }
+    .note-box {
+      width: 100%;
+      min-height: 78px;
+      padding: .6rem .75rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: .88rem;
+      background: var(--card);
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+    }
+    .note-box:focus { border-color: var(--primary); }
+    @media (max-width: 1024px) {
+      .note-box { font-size: 16px; }
+    }
+    .checklist-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+      padding: .48rem .65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: .84rem;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .checklist-item input {
+      margin-top: .2rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent2);
+      flex-shrink: 0;
+    }
+    .checklist-item.done span {
+      text-decoration: line-through;
+      opacity: .68;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header>
+  <div class="logo">
+    🏛️ CPNS 2026 <span>/ Analisis &amp; Pencarian Formasi</span>
+  </div>
+  <div class="header-right">
+    <button type="button" class="btn-install" id="btn-install" onclick="installApp()">📲 Install App</button>
+    <button type="button" class="btn-theme" id="btn-theme" onclick="toggleTheme()" title="Ganti mode terang/gelap">🌙</button>
+    <div class="last-update" id="last-update"></div>
+  </div>
+</header>
+
+<!-- BANNER -->
+<div class="profile-banner">
+  <div class="profile-inner">
+    <div class="avatar">🏛️</div>
+    <div class="profile-info">
+      <h2>Pencarian &amp; Analisis Formasi CPNS 2026</h2>
+      <p>Data resmi SSCASN BKN — filter jenjang, jurusan, gaji, syarat khusus, peta analisis, &amp; bandingkan pilihan</p>
+      <div class="profile-tags">
+        <span class="profile-tag">🎓 Semua Jenjang (SMA–S3)</span>
+        <span class="profile-tag">💰 Filter &amp; Sort Gaji</span>
+        <span class="profile-tag">⚖️ Bandingkan Formasi</span>
+        <span class="profile-tag">📊 Peta Analisis Instansi</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STAT CARDS -->
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="num" id="stat-total">—</div>
+    <div class="label">Total CPNS Nasional</div>
+  </div>
+  <div class="stat-card green">
+    <div class="num" id="stat-match">—</div>
+    <div class="label">Formasi Sesuai Filter</div>
+  </div>
+  <div class="stat-card amber">
+    <div class="num" id="stat-quota">—</div>
+    <div class="label">Total Kuota Sesuai Filter</div>
+  </div>
+  <div class="stat-card">
+    <div class="num" id="stat-instansi">—</div>
+    <div class="label">Instansi Sesuai Filter</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <button type="button" class="mobile-filter-toggle" id="mobile-filter-toggle" onclick="toggleMobileFilter()">
+    <span id="mobile-filter-label">🔍 Filter &amp; Cari Formasi</span>
+    <span class="chevron">▼</span>
+  </button>
+
+  <!-- FILTER PANEL -->
+  <aside class="filter-panel" id="filter-panel">
+    <h3>🔍 Filter Formasi</h3>
+
+    <div class="filter-fields">
+      <div class="filter-group">
+        <label>Jenjang Pendidikan</label>
+        <select id="f-jenjang">
+          <option value="" selected>Semua Jenjang</option>
+          <option value="S-1">S-1 (Sarjana)</option>
+          <option value="D-IV">D-IV (Sarjana Terapan)</option>
+          <option value="S-1/D-IV">S-1 / D-IV (Sarjana &amp; Terapan)</option>
+          <option value="D-III">D-III (Diploma 3)</option>
+          <option value="S-2">S-2 (Magister)</option>
+          <option value="S-3">S-3 (Doktor)</option>
+          <option value="D-I">D-I (Diploma 1)</option>
+          <option value="SMA">SMA / SMK / SMU / SLTA</option>
+          <option value="PROFESI">Profesi / Dokter</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Jurusan / Program Studi</label>
+        <div class="combo-wrap" id="jurusan-combo">
+          <input type="text" id="f-jurusan" autocomplete="off" placeholder="Pilih atau ketik jurusan..." />
+          <div class="combo-controls">
+            <button type="button" class="combo-btn combo-clear" id="f-jurusan-clear" title="Hapus jurusan" onclick="clearJurusan()">✕</button>
+            <button type="button" class="combo-btn" id="f-jurusan-toggle" title="Buka daftar jurusan" onclick="toggleJurusanMenu()">▾</button>
+          </div>
+          <div class="combo-menu" id="f-jurusan-menu"></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Cari Jabatan / Instansi / Kata Kunci</label>
+        <input type="text" id="f-search" placeholder="Contoh: analis, informatika, BKN..." />
+      </div>
+
+      <div class="filter-group">
+        <label>Instansi</label>
+        <select id="f-instansi">
+          <option value="">Semua Instansi</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Lokasi</label>
+        <input type="text" id="f-lokasi" placeholder="Contoh: Jakarta, Kalimantan..." />
+      </div>
+
+      <div class="filter-group">
+        <label>Jenis Formasi</label>
+        <select id="f-jenis">
+          <option value="" selected>Semua Jenis Formasi</option>
+          <option value="UMUM">UMUM</option>
+          <option value="PUTRA/PUTRI PAPUA">PUTRA/PUTRI PAPUA</option>
+          <option value="PENYANDANG DISABILITAS">PENYANDANG DISABILITAS</option>
+          <option value="LULUSAN TERBAIK">LULUSAN TERBAIK</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Kategori Jabatan</label>
+        <select id="f-jabatan-kat" title="CPNS hanya membuka Jabatan Fungsional (JF) dan Jabatan Pelaksana / Non-Fungsional (JP); Jabatan Struktural manajerial (Eselon/JPT) tidak dibuka di seleksi CPNS.">
+          <option value="">Semua Jabatan</option>
+          <option value="JF">🧰 Jabatan Fungsional (JF)</option>
+          <option value="JP">🏛️ Jabatan Pelaksana / Non-JF (JP)</option>
+          <option value="JS" disabled>🔒 Struktural Manajerial (Tidak dibuka di CPNS)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Gaji Minimal (Maks. Penghasilan)</label>
+        <select id="f-gaji">
+          <option value="">Semua Gaji</option>
+          <option value="5000000">≥ Rp 5 Juta</option>
+          <option value="7000000">≥ Rp 7 Juta</option>
+          <option value="9000000">≥ Rp 9 Juta</option>
+          <option value="11000000">≥ Rp 11 Juta</option>
+          <option value="14000000">≥ Rp 14 Juta</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Syarat Khusus</label>
+        <select id="f-syarat">
+          <option value="">Semua Syarat</option>
+          <option value="NONE">✨ Tanpa Syarat Khusus (Berkas Standar)</option>
+          <option value="NO_BARRIER">✅ Tanpa TOEFL / Sertifikat / STR</option>
+          <option value="TOEFL/Bahasa">🌐 Butuh TOEFL / IELTS / Bahasa</option>
+          <option value="Sertifikat">📜 Butuh Sertifikat Keahlian</option>
+          <option value="Fisik/Kesehatan">🩺 Ada Syarat Fisik / BMI / Kesehatan</option>
+          <option value="Butuh STR">⚕️ Butuh STR</option>
+          <option value="SKCK">🛡️ Butuh SKCK</option>
+          <option value="Penempatan/Mutasi">📌 Surat Bersedia Penempatan / Mutasi</option>
+          <option value="Belum Menikah">💍 Syarat Belum Menikah</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Usia Kamu (Opsional)</label>
+        <input type="number" id="f-usia" min="17" max="60" inputmode="numeric" placeholder="Semua usia (mis. 25)" />
+      </div>
+
+      <div class="filter-group">
+        <label>Kuota Minimal</label>
+        <input type="number" id="f-kuota" min="1" inputmode="numeric" placeholder="Contoh: 5" />
+      </div>
+
+      <div class="filter-group">
+        <label>Maks. Jurusan Pesaing</label>
+        <select id="f-max-majors">
+          <option value="">Semua (Tanpa Batas)</option>
+          <option value="8">Fokus / Sedikit Pesaing (≤ 8 jurusan)</option>
+          <option value="15">Menengah (≤ 15 jurusan)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-actions">
+      <button type="button" class="btn-apply" id="btn-apply" onclick="applyFilterAction()">✅ Terapkan Filter</button>
+      <button type="button" class="btn-reset" onclick="resetFilters()">↺ Reset</button>
+    </div>
+  </aside>
+
+  <!-- RESULTS -->
+  <main>
+    <div class="view-tabs">
+      <button type="button" class="view-tab active" data-view="list" onclick="switchView('list')">
+        📋 Daftar Formasi <span class="tab-pill" id="tab-count-list">0</span>
+      </button>
+      <button type="button" class="view-tab" data-view="analytics" onclick="switchView('analytics')">
+        📊 Peta Analisis
+      </button>
+      <button type="button" class="view-tab" data-view="pengumuman" onclick="switchView('pengumuman')">
+        📢 Pengumuman Instansi <span class="tab-pill" id="tab-count-peng">0</span>
+      </button>
+      <button type="button" class="view-tab" data-view="favorites" onclick="switchView('favorites')">
+        ⭐ Favorit <span class="tab-pill" id="tab-count-fav">0</span>
+      </button>
+      <button type="button" class="view-tab" data-view="changelog" onclick="switchView('changelog')">
+        🆕 Perubahan Data <span class="tab-pill" id="tab-count-chg">0</span>
+      </button>
+      <button type="button" class="view-tab" data-view="calc" onclick="switchView('calc')">
+        🧮 Kalkulator Ujian
+      </button>
+    </div>
+
+    <div class="results-header" id="results-toolbar">
+      <h3><span id="view-title">📋 Daftar Formasi</span> <span class="count" id="result-count">—</span></h3>
+      <select class="sort-select" id="sort-by" onchange="render()">
+        <option value="quota-desc" selected>Kuota Terbanyak</option>
+        <option value="strategic">Strategis (Kuota Besar &amp; Jurusan Sedikit)</option>
+        <option value="salary-desc">Gaji Tertinggi</option>
+        <option value="salary-min-desc">Gaji Awal Tertinggi</option>
+        <option value="majors-asc">Pesaing Jurusan Tersedikit</option>
+        <option value="syarat-asc">Syarat Paling Ringan</option>
+        <option value="quota-asc">Kuota Tersedikit</option>
+        <option value="jabatan">Nama Jabatan A–Z</option>
+        <option value="instansi">Instansi A–Z</option>
+      </select>
+    </div>
+
+    <div id="view-container"></div>
+    <div class="pagination" id="pagination"></div>
+  </main>
+</div>
+
+<!-- FLOATING COMPARE BAR -->
+<div class="compare-bar" id="compare-bar">
+  <div class="compare-bar-info" id="compare-bar-info">⚖️ 0 formasi dipilih (maks. 4)</div>
+  <div class="compare-bar-actions">
+    <button type="button" class="btn-cmp-go" onclick="openCompareModal()">Bandingkan Sekarang</button>
+    <button type="button" class="btn-cmp-clear" onclick="clearCompare()">Hapus</button>
+  </div>
+</div>
+
+<!-- MODAL DETAIL / COMPARE -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<footer>
+  Data resmi dari <strong>SSCASN BKN</strong> (api-rekrutmen.bkn.go.id) •
+  Diperbarui: <span id="footer-date"></span> •
+  Pencarian &amp; Analisis Formasi CPNS Nasional 2026
+</footer>
+
+<script src="cpns_data.js"></script>
+<script>
+const SCRAPED_AT = (typeof CPNS_UPDATED_AT !== 'undefined' && CPNS_UPDATED_AT)
+  ? CPNS_UPDATED_AT
+  : new Date().toLocaleDateString('id-ID', {
+      day: 'numeric', month: 'long', year: 'numeric', hour:'2-digit', minute:'2-digit'
+    });
+
+const CHANGELOG = (typeof CPNS_CHANGELOG !== 'undefined' && CPNS_CHANGELOG)
+  ? CPNS_CHANGELOG
+  : { updated_at: SCRAPED_AT, added_total: 0, removed_total: 0, quota_changed_total: 0, added: [], removed: [], quota_changed: [] };
+
+const PENGUMUMAN = (typeof CPNS_PENGUMUMAN !== 'undefined' && Array.isArray(CPNS_PENGUMUMAN))
+  ? CPNS_PENGUMUMAN
+  : [];
+let pengSearch = '';
+
+// ───── STATE ─────
+let filtered = [];
+let page = 1;
+let currentView = 'list'; // 'list' | 'analytics' | 'favorites' | 'changelog'
+const PER_PAGE = 20;
+
+const LS_FAV = 'cpns_2026_favorites';
+const LS_CMP = 'cpns_2026_compare';
+const LS_NOTES = 'cpns_2026_notes';
+let favoriteIds = new Set(loadStoredArray(LS_FAV));
+let compareIds = loadStoredArray(LS_CMP).slice(0, 4);
+let notesMap = loadStoredObj(LS_NOTES);
+
+function loadStoredObj(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    const obj = raw ? JSON.parse(raw) : {};
+    return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveNotes() {
+  try {
+    localStorage.setItem(LS_NOTES, JSON.stringify(notesMap));
+  } catch {}
+}
+
+function getAllDocItems(x) {
+  const khusus = x.syarat_khusus || [];
+  return [
+    'Transkrip nilai asli (sesuai ketentuan SSCASN)',
+    'Surat Lamaran & Surat Pernyataan bermeterai',
+    ...khusus
+  ];
+}
+
+function getChecklistStats(x) {
+  const docs = getAllDocItems(x);
+  const entry = notesMap[x.id] || {};
+  const checks = entry.checks || {};
+  const done = docs.filter((_, idx) => Boolean(checks['d' + idx])).length;
+  return { done, total: docs.length };
+}
+
+function loadStoredArray(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(LS_FAV, JSON.stringify([...favoriteIds]));
+    localStorage.setItem(LS_CMP, JSON.stringify(compareIds));
+  } catch {}
+}
+
+// ───── HELPERS ─────
+function matchesJenjang(entryUpper, jenjang) {
+  if (!jenjang) return true;
+  if (jenjang === 'S-1/D-IV') return entryUpper.startsWith('S-1 ') || entryUpper.startsWith('D-IV ');
+  if (jenjang === 'SMA') return /^(SMA|SMK|SMU|SLTA|MADRASAH|SUPM)\b/.test(entryUpper);
+  if (jenjang === 'PROFESI') return /^(PROFESI|DOKTER)\b/.test(entryUpper);
+  return entryUpper.startsWith(jenjang + ' ');
+}
+
+function getMatchedPendidikan(x, jenjang, jurusanQuery) {
+  const entries = (x.nama_pendidikan || '').split('|').map(e => e.trim()).filter(Boolean);
+  if (!jenjang && !jurusanQuery) return [];
+  const isExact = jurusanQuery && jurusanExactSet.has(jurusanQuery);
+  return entries.filter(e => {
+    const up = e.toUpperCase();
+    if (jenjang && !matchesJenjang(up, jenjang)) return false;
+    if (jurusanQuery) {
+      const low = e.toLowerCase();
+      if (isExact ? low !== jurusanQuery : !low.includes(jurusanQuery)) return false;
+    }
+    return true;
+  });
+}
+
+const JF_TITLE_RE = /\b(ahli pertama|ahli muda|ahli madya|ahli utama|terampil|mahir|penyelia|pemula|asisten ahli|lektor)\b/i;
+
+function getKategoriJabatan(x) {
+  if (x && (x.kategori_jabatan === 'JF' || x.kategori_jabatan === 'JP')) {
+    return x.kategori_jabatan;
+  }
+  const kode = ((x && x.jabatan_kode) || '').trim().toUpperCase();
+  if (kode.startsWith('JF')) return 'JF';
+  if (kode.startsWith('JP')) return 'JP';
+  return JF_TITLE_RE.test((x && x.nama_jabatan) || '') ? 'JF' : 'JP';
+}
+
+function getMajorCount(x) {
+  const pend = x.nama_pendidikan || '';
+  if (!pend.trim()) return 0;
+  return pend.split('|').map(e => e.trim()).filter(Boolean).length;
+}
+
+function formatRupiah(n) {
+  if (n === null || n === undefined || n === '') return null;
+  return 'Rp ' + Number(n).toLocaleString('id-ID');
+}
+
+function formatSalaryRange(x) {
+  if (!x.penghasilan_min && !x.penghasilan_max) return 'Tidak tercantum';
+  if (x.penghasilan_min && x.penghasilan_max) {
+    return `${formatRupiah(x.penghasilan_min)} – ${formatRupiah(x.penghasilan_max)}`;
+  }
+  return formatRupiah(x.penghasilan_max || x.penghasilan_min);
+}
+
+function truncate(str, n) {
+  if (!str) return '—';
+  return str.length > n ? str.slice(0, n) + '...' : str;
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getTagMeta(tag) {
+  const map = {
+    'TOEFL/Bahasa':      { icon: '🌐', cls: 'req-warn' },
+    'Sertifikat':        { icon: '📜', cls: 'req-warn' },
+    'Fisik/Kesehatan':   { icon: '🩺', cls: 'req-warn' },
+    'Butuh STR':         { icon: '⚕️', cls: 'req-warn' },
+    'SKCK':              { icon: '🛡️', cls: 'req-info' },
+    'Penempatan/Mutasi': { icon: '📌', cls: 'req-info' },
+    'Belum Menikah':     { icon: '💍', cls: 'req-warn' },
+  };
+  return map[tag] || { icon: '📄', cls: 'req-info' };
+}
+
+function getChangeBadge(id) {
+  if ((CHANGELOG.added || []).some(a => a.id === id)) {
+    return '<span class="match-badge baru">🆕 Baru</span>';
+  }
+  const q = (CHANGELOG.quota_changed || []).find(a => a.id === id);
+  if (q) {
+    const arrow = (q.jumlah || 0) >= (q.old_jumlah || 0) ? '📈' : '📉';
+    return `<span class="match-badge sedang">${arrow} Kuota: ${q.old_jumlah} → ${q.jumlah}</span>`;
+  }
+  return '';
+}
+
+let jurusanOptions = [];
+let jurusanExactSet = new Set();
+
+function populateJurusanDropdown() {
+  const jenjang = document.getElementById('f-jenjang').value;
+  const counts = new Map();
+  CPNS_DATA.forEach(x => {
+    const seen = new Set();
+    (x.nama_pendidikan || '').split('|').forEach(raw => {
+      const t = raw.trim();
+      if (!t) return;
+      const up = t.toUpperCase();
+      if (jenjang && !matchesJenjang(up, jenjang)) return;
+      if (!seen.has(up)) {
+        seen.add(up);
+        counts.set(t, (counts.get(t) || 0) + 1);
+      }
+    });
+  });
+
+  jurusanOptions = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  jurusanExactSet = new Set(jurusanOptions.map(([name]) => name.toLowerCase()));
+
+  const inputEl = document.getElementById('f-jurusan');
+  inputEl.placeholder = jenjang
+    ? `Pilih/ketik jurusan ${jenjang} (${jurusanOptions.length})...`
+    : `Pilih atau ketik jurusan (${jurusanOptions.length.toLocaleString('id-ID')})...`;
+
+  const cur = inputEl.value.trim();
+  if (cur && jurusanExactSet.has(cur.toLowerCase())) {
+    // Tetap valid di jenjang baru
+  } else if (cur && jenjang) {
+    const matchesAny = jurusanOptions.some(([name]) => name.toLowerCase().includes(cur.toLowerCase()));
+    if (!matchesAny) inputEl.value = '';
+  }
+  renderJurusanMenu();
+}
+
+function renderJurusanMenu() {
+  const jenjang = document.getElementById('f-jenjang').value;
+  const inputEl = document.getElementById('f-jurusan');
+  const menuEl = document.getElementById('f-jurusan-menu');
+  const clearBtn = document.getElementById('f-jurusan-clear');
+  const q = inputEl.value.toLowerCase().trim();
+  clearBtn.classList.toggle('show', q.length > 0);
+
+  const matches = q
+    ? jurusanOptions.filter(([name]) => name.toLowerCase().includes(q))
+    : jurusanOptions;
+
+  const limit = 150;
+  const slice = matches.slice(0, limit);
+  const currentLow = q;
+
+  let html = '';
+  if (jenjang) {
+    html += `<div class="combo-empty" style="background:#eff6ff;color:#1e40af;font-weight:600;border-bottom:1px solid #dbeafe;">
+      📌 Menampilkan ${jurusanOptions.length.toLocaleString('id-ID')} jurusan khusus jenjang ${escapeHtml(jenjang)}
+    </div>`;
+  }
+  html += `<div class="combo-item ${!q ? 'active' : ''}" onclick="selectJurusan('')">
+    <span>Semua Jurusan${jenjang ? ' ' + escapeHtml(jenjang) : ''}</span>
+    <span class="combo-cnt">${jurusanOptions.length.toLocaleString('id-ID')}</span>
+  </div>`;
+
+  if (slice.length === 0) {
+    html += `<div class="combo-empty">Tidak ada jurusan cocok dengan "${escapeHtml(inputEl.value.trim())}"</div>`;
+  } else {
+    html += slice.map(([name, cnt]) => {
+      const active = name.toLowerCase() === currentLow ? 'active' : '';
+      return `<div class="combo-item ${active}" onclick="selectJurusan(${JSON.stringify(name).replace(/"/g, '&quot;')})">
+        <span>${escapeHtml(name)}</span>
+        <span class="combo-cnt">${cnt}</span>
+      </div>`;
+    }).join('');
+    if (matches.length > limit) {
+      html += `<div class="combo-empty">Ketik lebih spesifik untuk menyaring (${matches.length - limit} lainnya)...</div>`;
+    }
+  }
+  menuEl.innerHTML = html;
+}
+
+function openJurusanMenu() {
+  renderJurusanMenu();
+  document.getElementById('f-jurusan-menu').classList.add('open');
+}
+
+function closeJurusanMenu() {
+  document.getElementById('f-jurusan-menu').classList.remove('open');
+}
+
+function toggleJurusanMenu() {
+  const menu = document.getElementById('f-jurusan-menu');
+  if (menu.classList.contains('open')) closeJurusanMenu();
+  else {
+    openJurusanMenu();
+    document.getElementById('f-jurusan').focus();
+  }
+}
+
+function selectJurusan(name) {
+  document.getElementById('f-jurusan').value = name;
+  closeJurusanMenu();
+  renderJurusanMenu();
+  page = 1;
+  render();
+}
+
+function clearJurusan() {
+  selectJurusan('');
+  document.getElementById('f-jurusan').focus();
+}
+
+// ───── INIT ─────
+function init() {
+  document.getElementById('last-update').textContent = 'Data: ' + SCRAPED_AT;
+  document.getElementById('footer-date').textContent = SCRAPED_AT;
+  document.getElementById('stat-total').textContent = CPNS_DATA.length.toLocaleString('id-ID');
+
+  const validIds = new Set(CPNS_DATA.map(x => x.id));
+  favoriteIds = new Set([...favoriteIds].filter(id => validIds.has(id)));
+  compareIds = compareIds.filter(id => validIds.has(id));
+  saveState();
+
+  const chgTotal = (CHANGELOG.added_total || 0) + (CHANGELOG.quota_changed_total || 0) + (CHANGELOG.removed_total || 0);
+  document.getElementById('tab-count-chg').textContent = chgTotal.toLocaleString('id-ID');
+
+  const instansiSet = [...new Set(CPNS_DATA.map(x => x.instansi))].sort();
+  const sel = document.getElementById('f-instansi');
+  instansiSet.forEach(i => {
+    const opt = document.createElement('option');
+    opt.value = i; opt.textContent = i;
+    sel.appendChild(opt);
+  });
+
+  populateJurusanDropdown();
+
+  const jurusanInput = document.getElementById('f-jurusan');
+  jurusanInput.addEventListener('focus', openJurusanMenu);
+  jurusanInput.addEventListener('input', openJurusanMenu);
+  document.addEventListener('click', (e) => {
+    const combo = document.getElementById('jurusan-combo');
+    if (combo && !combo.contains(e.target)) closeJurusanMenu();
+  });
+
+  const onJenjangUpdate = () => {
+    populateJurusanDropdown();
+    page = 1;
+    render();
+  };
+  const jenjangEl = document.getElementById('f-jenjang');
+  jenjangEl.addEventListener('change', onJenjangUpdate);
+  jenjangEl.addEventListener('input', onJenjangUpdate);
+
+  ['f-jurusan','f-search','f-instansi','f-lokasi','f-jenis','f-jabatan-kat','f-gaji','f-syarat','f-usia','f-kuota','f-max-majors'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => { page = 1; render(); });
+    if (el.tagName === 'SELECT') {
+      el.addEventListener('change', () => { page = 1; render(); });
+    }
+    if (el.tagName === 'INPUT') {
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyFilterAction();
+        }
+      });
+    }
+  });
+
+  updateCompareBar();
+  render();
+}
+
+// ───── FILTER + SORT ─────
+function applyFilters() {
+  const jenjang   = document.getElementById('f-jenjang').value;
+  const jurusan   = document.getElementById('f-jurusan').value.toLowerCase().trim();
+  const search    = document.getElementById('f-search').value.toLowerCase().trim();
+  const instansi  = document.getElementById('f-instansi').value;
+  const lokasi    = document.getElementById('f-lokasi').value.toLowerCase().trim();
+  const jenis     = document.getElementById('f-jenis').value;
+  const katJab    = document.getElementById('f-jabatan-kat').value;
+  const gajiMin   = parseInt(document.getElementById('f-gaji').value) || 0;
+  const syarat    = document.getElementById('f-syarat').value;
+  const usia      = parseInt(document.getElementById('f-usia').value) || 0;
+  const kuota     = parseInt(document.getElementById('f-kuota').value) || 0;
+  const maxMajors = parseInt(document.getElementById('f-max-majors').value) || 0;
+
+  return CPNS_DATA.filter(x => {
+    if ((jenjang || jurusan) && getMatchedPendidikan(x, jenjang, jurusan).length === 0) return false;
+    if (search && !((x.nama_jabatan||'').toLowerCase().includes(search) ||
+                    (x.instansi||'').toLowerCase().includes(search) ||
+                    (x.nama_pendidikan||'').toLowerCase().includes(search))) return false;
+    if (instansi && x.instansi !== instansi) return false;
+    if (lokasi && !(x.lokasi_formasi||'').toLowerCase().includes(lokasi)) return false;
+    if (jenis && x.jenis_formasi !== jenis) return false;
+    if (katJab && getKategoriJabatan(x) !== katJab) return false;
+    if (gajiMin) {
+      const topPay = x.penghasilan_max || x.penghasilan_min || 0;
+      if (topPay < gajiMin) return false;
+    }
+    if (syarat) {
+      const tags = x.syarat_tags || [];
+      if (syarat === 'NONE' && tags.length > 0) return false;
+      if (syarat === 'NO_BARRIER' && tags.some(t => ['TOEFL/Bahasa', 'Sertifikat', 'Butuh STR'].includes(t))) return false;
+      if (!['NONE', 'NO_BARRIER'].includes(syarat) && !tags.includes(syarat)) return false;
+    }
+    if (usia) {
+      const uMin = x.usia_min ?? 18;
+      const uMax = x.usia_max ?? 50;
+      if (usia < uMin || usia > uMax) return false;
+    }
+    if (kuota && (x.jumlah||0) < kuota) return false;
+    if (maxMajors) {
+      const mc = getMajorCount(x);
+      if (mc === 0 || mc > maxMajors) return false;
+    }
+    return true;
+  });
+}
+
+function sortItems(arr) {
+  const by = document.getElementById('sort-by').value;
+  return [...arr].sort((a, b) => {
+    if (by === 'quota-desc') return (b.jumlah||0) - (a.jumlah||0);
+    if (by === 'strategic') {
+      const ratioA = (a.jumlah||0) / Math.max(1, getMajorCount(a));
+      const ratioB = (b.jumlah||0) / Math.max(1, getMajorCount(b));
+      if (ratioB !== ratioA) return ratioB - ratioA;
+      return (b.jumlah||0) - (a.jumlah||0);
+    }
+    if (by === 'salary-desc') {
+      const sa = a.penghasilan_max || a.penghasilan_min || 0;
+      const sb = b.penghasilan_max || b.penghasilan_min || 0;
+      if (sb !== sa) return sb - sa;
+      return (b.jumlah||0) - (a.jumlah||0);
+    }
+    if (by === 'salary-min-desc') {
+      const sa = a.penghasilan_min || a.penghasilan_max || 0;
+      const sb = b.penghasilan_min || b.penghasilan_max || 0;
+      if (sb !== sa) return sb - sa;
+      return (b.jumlah||0) - (a.jumlah||0);
+    }
+    if (by === 'majors-asc') {
+      const ma = getMajorCount(a) || 9999;
+      const mb = getMajorCount(b) || 9999;
+      if (ma !== mb) return ma - mb;
+      return (b.jumlah||0) - (a.jumlah||0);
+    }
+    if (by === 'syarat-asc') {
+      const ta = (a.syarat_tags || []).length;
+      const tb = (b.syarat_tags || []).length;
+      if (ta !== tb) return ta - tb;
+      return (b.jumlah||0) - (a.jumlah||0);
+    }
+    if (by === 'quota-asc')  return (a.jumlah||0) - (b.jumlah||0);
+    if (by === 'jabatan')    return (a.nama_jabatan||'').localeCompare(b.nama_jabatan||'');
+    if (by === 'instansi')   return (a.instansi||'').localeCompare(b.instansi||'');
+    return 0;
+  });
+}
+
+// ───── VIEW SWITCHER ─────
+function switchView(view) {
+  currentView = view;
+  page = 1;
+  document.querySelectorAll('.view-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === view);
+  });
+  render();
+}
+
+// ───── RENDER ─────
+function render() {
+  filtered = sortItems(applyFilters());
+  const favItems = sortItems(CPNS_DATA.filter(x => favoriteIds.has(x.id)));
+
+  document.getElementById('tab-count-list').textContent = filtered.length.toLocaleString('id-ID');
+  document.getElementById('tab-count-fav').textContent = favItems.length.toLocaleString('id-ID');
+  const pengPill = document.getElementById('tab-count-peng');
+  if (pengPill) pengPill.textContent = PENGUMUMAN.length.toLocaleString('id-ID');
+
+  document.getElementById('stat-match').textContent = filtered.length.toLocaleString('id-ID');
+  document.getElementById('stat-quota').textContent = filtered.reduce((a,x)=>a+(x.jumlah||0),0).toLocaleString('id-ID');
+  document.getElementById('stat-instansi').textContent = new Set(filtered.map(x=>x.instansi)).size;
+  updateFilterIndicators(filtered.length);
+
+  const toolbar = document.getElementById('results-toolbar');
+  const sortEl = document.getElementById('sort-by');
+  const container = document.getElementById('view-container');
+  const pagEl = document.getElementById('pagination');
+
+  if (currentView === 'analytics') {
+    toolbar.style.display = 'flex';
+    sortEl.style.display = 'none';
+    document.getElementById('view-title').textContent = '📊 Peta Analisis (Dari Filter Aktif)';
+    document.getElementById('result-count').textContent = `${filtered.length.toLocaleString('id-ID')} formasi`;
+    pagEl.innerHTML = '';
+    container.innerHTML = renderAnalyticsView(filtered);
+    return;
+  }
+
+  if (currentView === 'changelog') {
+    toolbar.style.display = 'none';
+    pagEl.innerHTML = '';
+    container.innerHTML = renderChangelogView();
+    return;
+  }
+
+  if (currentView === 'pengumuman') {
+    toolbar.style.display = 'none';
+    pagEl.innerHTML = '';
+    container.innerHTML = renderPengumumanView();
+    return;
+  }
+
+  if (currentView === 'calc') {
+    toolbar.style.display = 'none';
+    pagEl.innerHTML = '';
+    container.innerHTML = renderCalculatorView();
+    updateCalculatorResults();
+    return;
+  }
+
+  toolbar.style.display = 'flex';
+  sortEl.style.display = 'block';
+
+  const activeItems = currentView === 'favorites' ? favItems : filtered;
+  document.getElementById('view-title').textContent = currentView === 'favorites' ? '⭐ Formasi Favorit' : '📋 Daftar Formasi';
+  document.getElementById('result-count').textContent = activeItems.length.toLocaleString('id-ID');
+
+  const totalPages = Math.ceil(activeItems.length / PER_PAGE);
+  if (page > totalPages) page = Math.max(1, totalPages);
+  const slice = activeItems.slice((page-1)*PER_PAGE, page*PER_PAGE);
+
+  const selectedInst = document.getElementById('f-instansi').value;
+  const instBanner = (currentView === 'list' && selectedInst) ? renderInstansiBanner(selectedInst) : '';
+
+  if (activeItems.length === 0) {
+    const emptyMsg = currentView === 'favorites'
+      ? 'Belum ada formasi favorit. Klik tombol <strong>☆ Simpan</strong> pada kartu formasi untuk menandai kandidat pilihanmu.'
+      : 'Tidak ada formasi yang cocok dengan filter kamu.';
+    container.innerHTML = `${instBanner}<div class="empty"><div class="icon">${currentView === 'favorites' ? '⭐' : '🔍'}</div><p>${emptyMsg}</p></div>`;
+  } else {
+    container.innerHTML = `${instBanner}<div id="job-list">${slice.map(renderCard).join('')}</div>`;
+  }
+  renderPagination(totalPages);
+}
+
+function renderCard(x) {
+  const jenjang = document.getElementById('f-jenjang').value;
+  const jurusanQuery = document.getElementById('f-jurusan').value.toLowerCase().trim();
+  const matchedList = getMatchedPendidikan(x, jenjang, jurusanQuery);
+  const bigQuota = (x.jumlah||0) >= 5;
+  const pend = (x.nama_pendidikan || '—');
+  const matchedInfo = matchedList.length > 0
+    ? `<span style="color:#15803d;font-weight:700;">[${escapeHtml(matchedList.slice(0, 3).join(', '))}${matchedList.length > 3 ? ` +${matchedList.length - 3} lainnya` : ''}]</span> `
+    : '';
+  const lokasi = truncate(x.lokasi_formasi, 60);
+  const gaji = x.penghasilan_min || x.penghasilan_max ? formatSalaryRange(x) : null;
+  const mc = getMajorCount(x);
+  const compTag = mc === 0 ? '' :
+    mc <= 8  ? `<span class="meta-tag comp-low">🎯 Fokus (${mc} jurusan)</span>` :
+    mc <= 15 ? `<span class="meta-tag comp-mid">⚖️ ${mc} jurusan diterima</span>` :
+               `<span class="meta-tag comp-high">⚠️ ${mc} jurusan bersaing</span>`;
+
+  const tags = x.syarat_tags || [];
+  const syaratBadges = tags.length === 0
+    ? '<span class="meta-tag req-easy">✨ Berkas Standar</span>'
+    : tags.map(t => {
+        const m = getTagMeta(t);
+        return `<span class="meta-tag ${m.cls}">${m.icon} ${escapeHtml(t)}</span>`;
+      }).join('');
+
+  const chgBadge = getChangeBadge(x.id);
+  const isFav = favoriteIds.has(x.id);
+  const isCmp = compareIds.includes(x.id);
+  const noteEntry = notesMap[x.id] || {};
+  const noteText = (noteEntry.text || '').trim();
+  const ck = getChecklistStats(x);
+  const ckBadge = ck.done > 0 ? `<span class="meta-tag req-easy">☑️ ${ck.done}/${ck.total} berkas siap</span>` : '';
+  const katJab = getKategoriJabatan(x);
+  const katBadge = katJab === 'JF'
+    ? '<span class="meta-tag req-info">🧰 Fungsional (JF)</span>'
+    : '<span class="meta-tag req-warn">🏛️ Pelaksana (JP)</span>';
+
+  return `
+  <div class="job-card ${bigQuota ? 'match-high' : ''} ${isCmp ? 'is-compared' : ''}" onclick="showDetail('${x.id}')">
+    <div class="job-top">
+      <div class="job-title">${escapeHtml(x.nama_jabatan || '—')}</div>
+      <div class="job-badges">
+        <div class="job-quota ${bigQuota?'big':''}">👥 Kuota: ${(x.jumlah || 0).toLocaleString('id-ID')}</div>
+        ${chgBadge}
+        ${x.jenis_formasi && x.jenis_formasi !== 'UMUM' ? `<span class="match-badge sedang">${escapeHtml(x.jenis_formasi)}</span>` : ''}
+      </div>
+    </div>
+    <div class="job-instansi">🏛️ ${escapeHtml(x.instansi || '—')}</div>
+    <div class="job-meta">
+      ${katBadge}
+      ${compTag}
+      <span class="meta-tag lokasi">📍 ${escapeHtml(lokasi)}</span>
+      <span class="meta-tag usia">👤 Usia ${x.usia_min}–${x.usia_max} thn</span>
+      ${gaji ? `<span class="meta-tag gaji">💰 ${gaji}</span>` : ''}
+      ${syaratBadges}
+      ${ckBadge}
+    </div>
+    <div class="job-pend">📚 Kualifikasi: ${matchedInfo}<strong>${escapeHtml(truncate(pend, 110))}</strong></div>
+    ${noteText ? `<div class="note-preview">📝 <strong>Catatan:</strong> ${escapeHtml(truncate(noteText, 120))}</div>` : ''}
+    <div class="job-actions" onclick="event.stopPropagation()">
+      <div class="action-btns">
+        <button type="button" class="card-btn ${isFav ? 'fav-on' : ''}" onclick="toggleFavorite('${x.id}')">
+          ${isFav ? '★ Tersimpan' : '☆ Simpan'}
+        </button>
+        <button type="button" class="card-btn ${isCmp ? 'cmp-on' : ''}" onclick="toggleCompare('${x.id}')">
+          ${isCmp ? '✓ Dibandingkan' : '⚖️ Bandingkan'}
+        </button>
+      </div>
+      <span class="detail-hint">Klik kartu untuk syarat lengkap →</span>
+    </div>
+  </div>`;
+}
+
+// ───── PENGUMUMAN INSTANSI VIEW ─────
+function getInstansiStatsMap() {
+  const map = {};
+  CPNS_DATA.forEach(x => {
+    const k = x.instansi || '';
+    if (!map[k]) map[k] = { count: 0, quota: 0 };
+    map[k].count += 1;
+    map[k].quota += (x.jumlah || 0);
+  });
+  return map;
+}
+
+function renderInstansiBanner(instName) {
+  const p = PENGUMUMAN.find(item => item.instansi === instName);
+  if (!p) return '';
+  const pdfBtns = (p.pdfs || []).map(pdf =>
+    `<a class="peng-btn primary" href="${escapeHtml(pdf.url)}" target="_blank" rel="noopener">📄 ${escapeHtml(truncate(pdf.name, 34))} (${pdf.size_mb} MB)</a>`
+  ).join('');
+  const portalBtn = p.portal_resmi
+    ? `<a class="peng-btn" href="${escapeHtml(p.portal_resmi)}" target="_blank" rel="noopener">🌐 Portal Resmi</a>`
+    : '';
+  return `
+  <div class="peng-banner">
+    <div>
+      <div style="font-weight:800;font-size:.92rem;">📢 Pengumuman Resmi: ${escapeHtml(p.instansi)}</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:.2rem;">
+        ${p.nomor_pengumuman ? `No: <strong>${escapeHtml(p.nomor_pengumuman)}</strong> · ` : ''}
+        ${p.ipk_min ? `IPK Min: <strong>${escapeHtml(p.ipk_min)}</strong> · ` : ''}
+        ${p.usia_ringkas ? `Usia: <strong>${escapeHtml(p.usia_ringkas)}</strong> · ` : ''}
+        ${p.jadwal_pendaftaran ? `Daftar: <strong>${escapeHtml(p.jadwal_pendaftaran)}</strong>` : (!p.text_extracted ? 'PDF pengumuman hasil scan (buka langsung di Google Drive)' : '')}
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+      ${pdfBtns}
+      ${portalBtn}
+    </div>
+  </div>`;
+}
+
+function setPengSearch(val) {
+  pengSearch = val;
+  const grid = document.getElementById('peng-grid-wrap');
+  if (grid) grid.innerHTML = renderPengumumanCards();
+}
+
+function renderPengumumanCards() {
+  const stats = getInstansiStatsMap();
+  const q = pengSearch.toLowerCase().trim();
+  const items = PENGUMUMAN.filter(p => {
+    if (!q) return true;
+    const hay = `${p.instansi} ${p.singkatan} ${p.nomor_pengumuman || ''} ${p.kepmenpanrb || ''} ${(p.tahapan_terdeteksi || []).join(' ')}`.toLowerCase();
+    return hay.includes(q);
+  });
+  if (items.length === 0) {
+    return '<div class="empty"><div class="icon">📢</div><p>Tidak ada instansi yang cocok dengan pencarian.</p></div>';
+  }
+  return `<div class="peng-grid">${items.map(p => {
+    const st = stats[p.instansi] || { count: 0, quota: 0 };
+    const statusBadge = st.count > 0
+      ? `<span class="meta-tag comp-low">✅ ${st.count.toLocaleString('id-ID')} titik · ${st.quota.toLocaleString('id-ID')} kuota</span>`
+      : (p.pdfs && p.pdfs.length > 0
+          ? `<span class="meta-tag comp-mid">📄 PDF Tersedia (Belum di SSCASN)</span>`
+          : `<span class="meta-tag">⏳ Folder Drive Kosong</span>`);
+    const tags = (p.tahapan_terdeteksi || []).map(t => `<span class="meta-tag">${escapeHtml(t)}</span>`).join('');
+    const pdfBtns = (p.pdfs || []).map(pdf =>
+      `<a class="peng-btn primary" href="${escapeHtml(pdf.url)}" target="_blank" rel="noopener">📄 ${escapeHtml(truncate(pdf.name, 26))} (${pdf.size_mb} MB)</a>`
+    ).join('');
+    const portalBtn = p.portal_resmi
+      ? `<a class="peng-btn" href="${escapeHtml(p.portal_resmi)}" target="_blank" rel="noopener">🌐 Portal</a>`
+      : '';
+    const filterBtn = st.count > 0
+      ? `<button type="button" class="peng-btn" onclick="filterByInstansi(${JSON.stringify(p.instansi).replace(/"/g, '&quot;')})">🔍 Lihat Formasi</button>`
+      : '';
+    const folderBtn = `<a class="peng-btn" href="${escapeHtml(p.folder_url)}" target="_blank" rel="noopener">📁 Folder Drive</a>`;
+    return `
+    <div class="peng-card">
+      <div class="peng-head">
+        <div>
+          <div class="peng-title">${escapeHtml(p.instansi)}</div>
+          <div class="peng-sub">${escapeHtml(p.singkatan)}${p.pdf_pages ? ` · ${p.pdf_pages} hlm PDF` : ''}</div>
+        </div>
+        ${statusBadge}
+      </div>
+      <div class="peng-meta">
+        ${p.nomor_pengumuman ? `<div><strong>Nomor:</strong> ${escapeHtml(p.nomor_pengumuman)}</div>` : ''}
+        ${p.kepmenpanrb ? `<div><strong>Dasar:</strong> ${escapeHtml(p.kepmenpanrb)}</div>` : ''}
+        ${p.jadwal_pendaftaran ? `<div><strong>Pendaftaran:</strong> ${escapeHtml(p.jadwal_pendaftaran)}</div>` : ''}
+        ${p.ipk_min ? `<div><strong>IPK Minimal:</strong> ${escapeHtml(p.ipk_min)}</div>` : ''}
+        ${p.usia_ringkas ? `<div><strong>Usia:</strong> ${escapeHtml(p.usia_ringkas)}</div>` : ''}
+        ${!p.text_extracted && p.pdfs && p.pdfs.length ? `<div style="color:var(--muted);font-style:italic;">PDF berupa dokumen scan — buka file PDF di bawah untuk membaca rincian pengumuman.</div>` : ''}
+      </div>
+      ${tags ? `<div class="peng-tags">${tags}</div>` : ''}
+      <div class="peng-actions">
+        ${pdfBtns}
+        ${filterBtn}
+        ${portalBtn}
+        ${folderBtn}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderPengumumanView() {
+  const withPdf = PENGUMUMAN.filter(p => p.pdfs && p.pdfs.length > 0).length;
+  const withText = PENGUMUMAN.filter(p => p.text_extracted).length;
+  return `
+  <div class="panel-card" style="margin-bottom:.9rem;">
+    <h4>📢 Pengumuman Resmi Instansi CPNS 2026 (${PENGUMUMAN.length} Instansi)</h4>
+    <p class="panel-sub">Ringkasan informasi dari folder Google Drive <strong>FORMASI KEMENTRIAN</strong> (${withPdf} instansi memiliki PDF pengumuman, ${withText} berhasil diekstrak otomatis).</p>
+    <div class="peng-toolbar">
+      <input type="text" class="peng-search" placeholder="Cari nama instansi, singkatan, nomor pengumuman, atau tahapan (mis. Wawancara, Kesamaptaan)..." value="${escapeHtml(pengSearch)}" oninput="setPengSearch(this.value)">
+    </div>
+  </div>
+  <div id="peng-grid-wrap">${renderPengumumanCards()}</div>`;
+}
+
+// ───── ANALYTICS VIEW ─────
+function renderAnalyticsView(items) {
+  if (items.length === 0) {
+    return '<div class="empty"><div class="icon">📊</div><p>Tidak ada data untuk dianalisis. Coba longgarkan filter.</p></div>';
+  }
+
+  // Rekap per Instansi
+  const byInst = {};
+  items.forEach(x => {
+    const k = x.instansi || 'Lainnya';
+    if (!byInst[k]) {
+      byInst[k] = { instansi: k, count: 0, quota: 0, majorsSum: 0, minPay: Infinity, maxPay: 0, easyCount: 0 };
+    }
+    const g = byInst[k];
+    g.count += 1;
+    g.quota += (x.jumlah || 0);
+    g.majorsSum += getMajorCount(x);
+    if (x.penghasilan_min) g.minPay = Math.min(g.minPay, x.penghasilan_min);
+    if (x.penghasilan_max || x.penghasilan_min) g.maxPay = Math.max(g.maxPay, x.penghasilan_max || x.penghasilan_min);
+    if ((x.syarat_tags || []).length === 0) g.easyCount += 1;
+  });
+  const instRows = Object.values(byInst).sort((a, b) => b.quota - a.quota);
+
+  // Rekap Top Jabatan
+  const byJab = {};
+  items.forEach(x => {
+    const k = x.nama_jabatan || '—';
+    if (!byJab[k]) {
+      byJab[k] = { jabatan: k, count: 0, quota: 0, minMajors: Infinity, maxPay: 0 };
+    }
+    const g = byJab[k];
+    g.count += 1;
+    g.quota += (x.jumlah || 0);
+    const mc = getMajorCount(x);
+    if (mc > 0) g.minMajors = Math.min(g.minMajors, mc);
+    if (x.penghasilan_max || x.penghasilan_min) g.maxPay = Math.max(g.maxPay, x.penghasilan_max || x.penghasilan_min);
+  });
+  const jabRows = Object.values(byJab).sort((a, b) => b.quota - a.quota).slice(0, 20);
+
+  return `
+  <div class="panel-card">
+    <h4>🏛️ Rekap Peluang per Instansi (${instRows.length} instansi)</h4>
+    <p class="panel-sub">Klik salah satu baris instansi untuk langsung menyaring daftar formasinya.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Instansi</th>
+            <th class="num-cell">Titik Formasi</th>
+            <th class="num-cell">Total Kuota</th>
+            <th class="num-cell">Maks. SKB (3×)</th>
+            <th class="num-cell">Rata² Jurusan</th>
+            <th>Rentang Gaji</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${instRows.map(r => {
+            const avgM = Math.round(r.majorsSum / r.count);
+            const pay = r.maxPay > 0
+              ? `${r.minPay < Infinity ? formatRupiah(r.minPay) : '—'} – ${formatRupiah(r.maxPay)}`
+              : 'Tidak tercantum';
+            return `
+            <tr class="clickable" onclick="filterByInstansi(${JSON.stringify(r.instansi).replace(/"/g, '&quot;')})">
+              <td><strong>${escapeHtml(r.instansi)}</strong></td>
+              <td class="num-cell">${r.count.toLocaleString('id-ID')}</td>
+              <td class="num-cell"><strong>${r.quota.toLocaleString('id-ID')}</strong></td>
+              <td class="num-cell">${(r.quota * 3).toLocaleString('id-ID')}</td>
+              <td class="num-cell">${avgM} prodi</td>
+              <td>${pay}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel-card">
+    <h4>💼 Top 20 Jabatan dengan Kuota Terbesar</h4>
+    <p class="panel-sub">Klik baris jabatan untuk mencari jabatan tersebut di daftar formasi.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Nama Jabatan</th>
+            <th class="num-cell">Jumlah Lokasi</th>
+            <th class="num-cell">Total Kuota</th>
+            <th class="num-cell">Min. Jurusan</th>
+            <th class="num-cell">Gaji Tertinggi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${jabRows.map(r => `
+            <tr class="clickable" onclick="filterByJabatan(${JSON.stringify(r.jabatan).replace(/"/g, '&quot;')})">
+              <td><strong>${escapeHtml(r.jabatan)}</strong></td>
+              <td class="num-cell">${r.count.toLocaleString('id-ID')}</td>
+              <td class="num-cell"><strong>${r.quota.toLocaleString('id-ID')}</strong></td>
+              <td class="num-cell">${r.minMajors < Infinity ? r.minMajors + ' prodi' : '—'}</td>
+              <td class="num-cell">${r.maxPay > 0 ? formatRupiah(r.maxPay) : '—'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+// ───── PENGUMUMAN INSTANSI VIEW ─────
+function getInstansiStatsMap() {
+  const map = {};
+  CPNS_DATA.forEach(x => {
+    const k = x.instansi || '';
+    if (!map[k]) map[k] = { count: 0, quota: 0 };
+    map[k].count += 1;
+    map[k].quota += (x.jumlah || 0);
+  });
+  return map;
+}
+
+function renderInstansiBanner(instName) {
+  const p = PENGUMUMAN.find(item => item.instansi === instName);
+  if (!p) return '';
+  const pdfBtns = (p.pdfs || []).map(pdf =>
+    `<a class="peng-btn primary" href="${escapeHtml(pdf.url)}" target="_blank" rel="noopener">📄 ${escapeHtml(truncate(pdf.name, 34))} (${pdf.size_mb} MB)</a>`
+  ).join('');
+  const portalBtn = p.portal_resmi
+    ? `<a class="peng-btn" href="${escapeHtml(p.portal_resmi)}" target="_blank" rel="noopener">🌐 Portal Resmi</a>`
+    : '';
+  return `
+  <div class="peng-banner">
+    <div>
+      <div style="font-weight:800;font-size:.92rem;">📢 Pengumuman Resmi: ${escapeHtml(p.instansi)}</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:.2rem;">
+        ${p.nomor_pengumuman ? `No: <strong>${escapeHtml(p.nomor_pengumuman)}</strong> · ` : ''}
+        ${p.ipk_min ? `IPK Min: <strong>${escapeHtml(p.ipk_min)}</strong> · ` : ''}
+        ${p.usia_ringkas ? `Usia: <strong>${escapeHtml(p.usia_ringkas)}</strong> · ` : ''}
+        ${p.jadwal_pendaftaran ? `Daftar: <strong>${escapeHtml(p.jadwal_pendaftaran)}</strong>` : (!p.text_extracted ? 'PDF pengumuman hasil scan (buka langsung di Google Drive)' : '')}
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+      ${pdfBtns}
+      ${portalBtn}
+    </div>
+  </div>`;
+}
+
+function setPengSearch(val) {
+  pengSearch = val;
+  const grid = document.getElementById('peng-grid-wrap');
+  if (grid) grid.innerHTML = renderPengumumanCards();
+}
+
+function renderPengumumanCards() {
+  const stats = getInstansiStatsMap();
+  const q = pengSearch.toLowerCase().trim();
+  const items = PENGUMUMAN.filter(p => {
+    if (!q) return true;
+    const hay = `${p.instansi} ${p.singkatan} ${p.nomor_pengumuman || ''} ${p.kepmenpanrb || ''} ${(p.tahapan_terdeteksi || []).join(' ')}`.toLowerCase();
+    return hay.includes(q);
+  });
+  if (items.length === 0) {
+    return '<div class="empty"><div class="icon">📢</div><p>Tidak ada instansi yang cocok dengan pencarian.</p></div>';
+  }
+  return `<div class="peng-grid">${items.map(p => {
+    const st = stats[p.instansi] || { count: 0, quota: 0 };
+    const statusBadge = st.count > 0
+      ? `<span class="meta-tag comp-low">✅ ${st.count.toLocaleString('id-ID')} titik · ${st.quota.toLocaleString('id-ID')} kuota</span>`
+      : (p.pdfs && p.pdfs.length > 0
+          ? `<span class="meta-tag comp-mid">📄 PDF Tersedia (Belum di SSCASN)</span>`
+          : `<span class="meta-tag">⏳ Folder Drive Kosong</span>`);
+    const tags = (p.tahapan_terdeteksi || []).map(t => `<span class="meta-tag">${escapeHtml(t)}</span>`).join('');
+    const pdfBtns = (p.pdfs || []).map(pdf =>
+      `<a class="peng-btn primary" href="${escapeHtml(pdf.url)}" target="_blank" rel="noopener">📄 ${escapeHtml(truncate(pdf.name, 26))} (${pdf.size_mb} MB)</a>`
+    ).join('');
+    const portalBtn = p.portal_resmi
+      ? `<a class="peng-btn" href="${escapeHtml(p.portal_resmi)}" target="_blank" rel="noopener">🌐 Portal</a>`
+      : '';
+    const filterBtn = st.count > 0
+      ? `<button type="button" class="peng-btn" onclick="filterByInstansi(${JSON.stringify(p.instansi).replace(/"/g, '&quot;')})">🔍 Lihat Formasi</button>`
+      : '';
+    const folderBtn = `<a class="peng-btn" href="${escapeHtml(p.folder_url)}" target="_blank" rel="noopener">📁 Folder Drive</a>`;
+    return `
+    <div class="peng-card">
+      <div class="peng-head">
+        <div>
+          <div class="peng-title">${escapeHtml(p.instansi)}</div>
+          <div class="peng-sub">${escapeHtml(p.singkatan)}${p.pdf_pages ? ` · ${p.pdf_pages} hlm PDF` : ''}</div>
+        </div>
+        ${statusBadge}
+      </div>
+      <div class="peng-meta">
+        ${p.nomor_pengumuman ? `<div><strong>Nomor:</strong> ${escapeHtml(p.nomor_pengumuman)}</div>` : ''}
+        ${p.kepmenpanrb ? `<div><strong>Dasar:</strong> ${escapeHtml(p.kepmenpanrb)}</div>` : ''}
+        ${p.jadwal_pendaftaran ? `<div><strong>Pendaftaran:</strong> ${escapeHtml(p.jadwal_pendaftaran)}</div>` : ''}
+        ${p.ipk_min ? `<div><strong>IPK Minimal:</strong> ${escapeHtml(p.ipk_min)}</div>` : ''}
+        ${p.usia_ringkas ? `<div><strong>Usia:</strong> ${escapeHtml(p.usia_ringkas)}</div>` : ''}
+        ${!p.text_extracted && p.pdfs && p.pdfs.length ? `<div style="color:var(--muted);font-style:italic;">PDF berupa dokumen scan — buka file PDF di bawah untuk membaca rincian pengumuman.</div>` : ''}
+      </div>
+      ${tags ? `<div class="peng-tags">${tags}</div>` : ''}
+      <div class="peng-actions">
+        ${pdfBtns}
+        ${filterBtn}
+        ${portalBtn}
+        ${folderBtn}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderPengumumanView() {
+  const withPdf = PENGUMUMAN.filter(p => p.pdfs && p.pdfs.length > 0).length;
+  const withText = PENGUMUMAN.filter(p => p.text_extracted).length;
+  return `
+  <div class="panel-card" style="margin-bottom:.9rem;">
+    <h4>📢 Pengumuman Resmi Instansi CPNS 2026 (${PENGUMUMAN.length} Instansi)</h4>
+    <p class="panel-sub">Ringkasan informasi dari folder Google Drive <strong>FORMASI KEMENTRIAN</strong> (${withPdf} instansi memiliki PDF pengumuman, ${withText} berhasil diekstrak otomatis).</p>
+    <div class="peng-toolbar">
+      <input type="text" class="peng-search" placeholder="Cari nama instansi, singkatan, nomor pengumuman, atau tahapan (mis. Wawancara, Kesamaptaan)..." value="${escapeHtml(pengSearch)}" oninput="setPengSearch(this.value)">
+    </div>
+  </div>
+  <div id="peng-grid-wrap">${renderPengumumanCards()}</div>`;
+}
+
+function filterByInstansi(inst) {
+  document.getElementById('f-instansi').value = inst;
+  switchView('list');
+}
+
+function filterByJabatan(jab) {
+  document.getElementById('f-search').value = jab;
+  switchView('list');
+}
+
+// ───── CHANGELOG VIEW ─────
+function renderChangelogView() {
+  const added = CHANGELOG.added || [];
+  const changed = CHANGELOG.quota_changed || [];
+  const removed = CHANGELOG.removed || [];
+  const total = (CHANGELOG.added_total || added.length) + (CHANGELOG.quota_changed_total || changed.length) + (CHANGELOG.removed_total || removed.length);
+
+  const renderRows = (rows, type) => {
+    if (rows.length === 0) return '<p style="font-size:.84rem;color:var(--muted);">Tidak ada perubahan pada kategori ini.</p>';
+    return `<div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Jabatan</th><th>Instansi &amp; Lokasi</th><th class="num-cell">Kuota</th></tr></thead>
+      <tbody>
+        ${rows.map(r => `
+          <tr class="${type !== 'removed' ? 'clickable' : ''}" ${type !== 'removed' ? `onclick="showDetail('${r.id}')"` : ''}>
+            <td><strong>${escapeHtml(r.nama_jabatan)}</strong></td>
+            <td>${escapeHtml(r.instansi)}<br><span style="font-size:.76rem;color:var(--muted);">${escapeHtml(truncate(r.lokasi_formasi, 70))}</span></td>
+            <td class="num-cell">${type === 'changed' ? `${r.old_jumlah} → <strong>${r.jumlah}</strong>` : `<strong>${r.jumlah}</strong>`}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table></div>`;
+  };
+
+  return `
+  <div class="panel-card">
+    <h4>🆕 Pemantau Perubahan Data SSCASN</h4>
+    <p class="panel-sub">Update terakhir: <strong>${escapeHtml(CHANGELOG.updated_at || SCRAPED_AT)}</strong>. Setiap kali Kaggle mendeteksi perubahan formasi/kuota dari BKN, ringkasannya tercatat otomatis di sini.</p>
+    <div class="chg-grid">
+      <div class="chg-box"><strong>${(CHANGELOG.added_total || 0).toLocaleString('id-ID')}</strong><span>Formasi Baru</span></div>
+      <div class="chg-box"><strong>${(CHANGELOG.quota_changed_total || 0).toLocaleString('id-ID')}</strong><span>Kuota Berubah</span></div>
+      <div class="chg-box"><strong>${(CHANGELOG.removed_total || 0).toLocaleString('id-ID')}</strong><span>Formasi Dihapus</span></div>
+    </div>
+    ${total === 0 ? '<p style="font-size:.86rem;color:var(--muted);">Belum ada selisih data baru tercatat pada sinkronisasi terakhir.</p>' : `
+      ${added.length ? `<h4 style="margin-top:1rem;margin-bottom:.5rem;">🆕 Formasi Baru</h4>${renderRows(added, 'added')}` : ''}
+      ${changed.length ? `<h4 style="margin-top:1rem;margin-bottom:.5rem;">📈 Kuota Berubah</h4>${renderRows(changed, 'changed')}` : ''}
+      ${removed.length ? `<h4 style="margin-top:1rem;margin-bottom:.5rem;">🗑️ Formasi Dihapus</h4>${renderRows(removed, 'removed')}` : ''}
+    `}
+  </div>`;
+}
+
+// ───── PENGUMUMAN INSTANSI VIEW ─────
+function getInstansiStatsMap() {
+  const map = {};
+  CPNS_DATA.forEach(x => {
+    const k = x.instansi || '';
+    if (!map[k]) map[k] = { count: 0, quota: 0 };
+    map[k].count += 1;
+    map[k].quota += (x.jumlah || 0);
+  });
+  return map;
+}
+
+function renderInstansiBanner(instName) {
+  const p = PENGUMUMAN.find(item => item.instansi === instName);
+  if (!p) return '';
+  const pdfBtns = (p.pdfs || []).map(pdf =>
+    `<a class="peng-btn primary" href="${escapeHtml(pdf.url)}" target="_blank" rel="noopener">📄 ${escapeHtml(truncate(pdf.name, 34))} (${pdf.size_mb} MB)</a>`
+  ).join('');
+  const portalBtn = p.portal_resmi
+    ? `<a class="peng-btn" href="${escapeHtml(p.portal_resmi)}" target="_blank" rel="noopener">🌐 Portal Resmi</a>`
+    : '';
+  return `
+  <div class="peng-banner">
+    <div>
+      <div style="font-weight:800;font-size:.92rem;">📢 Pengumuman Resmi: ${escapeHtml(p.instansi)}</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:.2rem;">
+        ${p.nomor_pengumuman ? `No: <strong>${escapeHtml(p.nomor_pengumuman)}</strong> · ` : ''}
+        ${p.ipk_min ? `IPK Min: <strong>${escapeHtml(p.ipk_min)}</strong> · ` : ''}
+        ${p.usia_ringkas ? `Usia: <strong>${escapeHtml(p.usia_ringkas)}</strong> · ` : ''}
+        ${p.jadwal_pendaftaran ? `Daftar: <strong>${escapeHtml(p.jadwal_pendaftaran)}</strong>` : (!p.text_extracted ? 'PDF pengumuman hasil scan (buka langsung di Google Drive)' : '')}
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+      ${pdfBtns}
+      ${portalBtn}
+    </div>
+  </div>`;
+}
+
+function setPengSearch(val) {
+  pengSearch = val;
+  const grid = document.getElementById('peng-grid-wrap');
+  if (grid) grid.innerHTML = renderPengumumanCards();
+}
+
+function renderPengumumanCards() {
+  const stats = getInstansiStatsMap();
+  const q = pengSearch.toLowerCase().trim();
+  const items = PENGUMUMAN.filter(p => {
+    if (!q) return true;
+    const hay = `${p.instansi} ${p.singkatan} ${p.nomor_pengumuman || ''} ${p.kepmenpanrb || ''} ${(p.tahapan_terdeteksi || []).join(' ')}`.toLowerCase();
+    return hay.includes(q);
+  });
+  if (items.length === 0) {
+    return '<div class="empty"><div class="icon">📢</div><p>Tidak ada instansi yang cocok dengan pencarian.</p></div>';
+  }
+  return `<div class="peng-grid">${items.map(p => {
+    const st = stats[p.instansi] || { count: 0, quota: 0 };
+    const statusBadge = st.count > 0
+      ? `<span class="meta-tag comp-low">✅ ${st.count.toLocaleString('id-ID')} titik · ${st.quota.toLocaleString('id-ID')} kuota</span>`
+      : (p.pdfs && p.pdfs.length > 0
+          ? `<span class="meta-tag comp-mid">📄 PDF Tersedia (Belum di SSCASN)</span>`
+          : `<span class="meta-tag">⏳ Folder Drive Kosong</span>`);
+    const tags = (p.tahapan_terdeteksi || []).map(t => `<span class="meta-tag">${escapeHtml(t)}</span>`).join('');
+    const pdfBtns = (p.pdfs || []).map(pdf =>
+      `<a class="peng-btn primary" href="${escapeHtml(pdf.url)}" target="_blank" rel="noopener">📄 ${escapeHtml(truncate(pdf.name, 26))} (${pdf.size_mb} MB)</a>`
+    ).join('');
+    const portalBtn = p.portal_resmi
+      ? `<a class="peng-btn" href="${escapeHtml(p.portal_resmi)}" target="_blank" rel="noopener">🌐 Portal</a>`
+      : '';
+    const filterBtn = st.count > 0
+      ? `<button type="button" class="peng-btn" onclick="filterByInstansi(${JSON.stringify(p.instansi).replace(/"/g, '&quot;')})">🔍 Lihat Formasi</button>`
+      : '';
+    const folderBtn = `<a class="peng-btn" href="${escapeHtml(p.folder_url)}" target="_blank" rel="noopener">📁 Folder Drive</a>`;
+    return `
+    <div class="peng-card">
+      <div class="peng-head">
+        <div>
+          <div class="peng-title">${escapeHtml(p.instansi)}</div>
+          <div class="peng-sub">${escapeHtml(p.singkatan)}${p.pdf_pages ? ` · ${p.pdf_pages} hlm PDF` : ''}</div>
+        </div>
+        ${statusBadge}
+      </div>
+      <div class="peng-meta">
+        ${p.nomor_pengumuman ? `<div><strong>Nomor:</strong> ${escapeHtml(p.nomor_pengumuman)}</div>` : ''}
+        ${p.kepmenpanrb ? `<div><strong>Dasar:</strong> ${escapeHtml(p.kepmenpanrb)}</div>` : ''}
+        ${p.jadwal_pendaftaran ? `<div><strong>Pendaftaran:</strong> ${escapeHtml(p.jadwal_pendaftaran)}</div>` : ''}
+        ${p.ipk_min ? `<div><strong>IPK Minimal:</strong> ${escapeHtml(p.ipk_min)}</div>` : ''}
+        ${p.usia_ringkas ? `<div><strong>Usia:</strong> ${escapeHtml(p.usia_ringkas)}</div>` : ''}
+        ${!p.text_extracted && p.pdfs && p.pdfs.length ? `<div style="color:var(--muted);font-style:italic;">PDF berupa dokumen scan — buka file PDF di bawah untuk membaca rincian pengumuman.</div>` : ''}
+      </div>
+      ${tags ? `<div class="peng-tags">${tags}</div>` : ''}
+      <div class="peng-actions">
+        ${pdfBtns}
+        ${filterBtn}
+        ${portalBtn}
+        ${folderBtn}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderPengumumanView() {
+  const withPdf = PENGUMUMAN.filter(p => p.pdfs && p.pdfs.length > 0).length;
+  const withText = PENGUMUMAN.filter(p => p.text_extracted).length;
+  return `
+  <div class="panel-card" style="margin-bottom:.9rem;">
+    <h4>📢 Pengumuman Resmi Instansi CPNS 2026 (${PENGUMUMAN.length} Instansi)</h4>
+    <p class="panel-sub">Ringkasan informasi dari folder Google Drive <strong>FORMASI KEMENTRIAN</strong> (${withPdf} instansi memiliki PDF pengumuman, ${withText} berhasil diekstrak otomatis).</p>
+    <div class="peng-toolbar">
+      <input type="text" class="peng-search" placeholder="Cari nama instansi, singkatan, nomor pengumuman, atau tahapan (mis. Wawancara, Kesamaptaan)..." value="${escapeHtml(pengSearch)}" oninput="setPengSearch(this.value)">
+    </div>
+  </div>
+  <div id="peng-grid-wrap">${renderPengumumanCards()}</div>`;
+}
+
+// ───── EXAM CALCULATOR VIEW ─────
+const calcState = {
+  jalur: 'UMUM',
+  twk: 95,
+  tiu: 120,
+  tkp: 190,
+  skb: 80,
+  kuota: 5,
+  pelamar: 120,
+};
+
+function renderCalculatorView() {
+  const favItems = CPNS_DATA.filter(x => favoriteIds.has(x.id));
+  return `
+  <div class="panel-card">
+    <h4>🧮 Kalkulator Passing Grade SKD &amp; Nilai Akhir (SKD 40% + SKB 60%)</h4>
+    <p class="panel-sub">Mengacu aturan KepmenPANRB: total 110 soal SKD (TWK maks 150, TIU maks 175, TKP maks 225 → total maks 550).</p>
+    <div class="calc-grid">
+      <div class="filter-group">
+        <label>Jalur Formasi</label>
+        <select id="c-jalur" onchange="updateCalculatorResults()">
+          <option value="UMUM" ${calcState.jalur==='UMUM'?'selected':''}>UMUM (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166)</option>
+          <option value="CUMLAUDE" ${calcState.jalur==='CUMLAUDE'?'selected':''}>Lulusan Terbaik / Diaspora (Total ≥ 311, TIU ≥ 85)</option>
+          <option value="KHUSUS" ${calcState.jalur==='KHUSUS'?'selected':''}>Disabilitas / Putra-Putri Papua (Total ≥ 286, TIU ≥ 60)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Perkiraan Nilai SKB (Skala 0–100)</label>
+        <input type="number" id="c-skb" min="0" max="100" step="0.5" inputmode="decimal" value="${calcState.skb}" oninput="updateCalculatorResults()" />
+      </div>
+      <div class="filter-group">
+        <label>Skor TWK (0–150 • 30 soal)</label>
+        <input type="number" id="c-twk" min="0" max="150" inputmode="numeric" value="${calcState.twk}" oninput="updateCalculatorResults()" />
+      </div>
+      <div class="filter-group">
+        <label>Skor TIU (0–175 • 35 soal)</label>
+        <input type="number" id="c-tiu" min="0" max="175" inputmode="numeric" value="${calcState.tiu}" oninput="updateCalculatorResults()" />
+      </div>
+      <div class="filter-group">
+        <label>Skor TKP (0–225 • 45 soal)</label>
+        <input type="number" id="c-tkp" min="0" max="225" inputmode="numeric" value="${calcState.tkp}" oninput="updateCalculatorResults()" />
+      </div>
+    </div>
+    <div id="calc-skd-output"></div>
+  </div>
+
+  <div class="panel-card">
+    <h4>🎯 Simulasi Keketatan &amp; Peluang Lolos ke SKB (3× Kuota)</h4>
+    <p class="panel-sub">Peserta SKD yang lolos ke tahap SKB adalah peringkat terbaik sebanyak <strong>3 × kuota formasi</strong>.</p>
+    <div class="calc-grid">
+      ${favItems.length > 0 ? `
+      <div class="filter-group" style="grid-column: 1 / -1;">
+        <label>Ambil Cepat Kuota dari Formasi Favorit</label>
+        <select id="c-fav-pick" onchange="pickCalcFavorite(this.value)">
+          <option value="">— Pilih dari Favorit atau isi kuota manual di bawah —</option>
+          ${favItems.map(x => `<option value="${x.jumlah || 1}">${escapeHtml(x.nama_jabatan)} — ${escapeHtml(x.instansi)} (Kuota: ${x.jumlah || 0})</option>`).join('')}
+        </select>
+      </div>` : ''}
+      <div class="filter-group">
+        <label>Kuota Formasi</label>
+        <input type="number" id="c-kuota" min="1" inputmode="numeric" value="${calcState.kuota}" oninput="updateCalculatorResults()" />
+      </div>
+      <div class="filter-group">
+        <label>Perkiraan Jumlah Pelamar</label>
+        <input type="number" id="c-pelamar" min="1" inputmode="numeric" value="${calcState.pelamar}" oninput="updateCalculatorResults()" />
+      </div>
+    </div>
+    <div id="calc-chance-output"></div>
+  </div>`;
+}
+
+// ───── PENGUMUMAN INSTANSI VIEW ─────
+function getInstansiStatsMap() {
+  const map = {};
+  CPNS_DATA.forEach(x => {
+    const k = x.instansi || '';
+    if (!map[k]) map[k] = { count: 0, quota: 0 };
+    map[k].count += 1;
+    map[k].quota += (x.jumlah || 0);
+  });
+  return map;
+}
+
+function renderInstansiBanner(instName) {
+  const p = PENGUMUMAN.find(item => item.instansi === instName);
+  if (!p) return '';
+  const pdfBtns = (p.pdfs || []).map(pdf =>
+    `<a class="peng-btn primary" href="${escapeHtml(pdf.url)}" target="_blank" rel="noopener">📄 ${escapeHtml(truncate(pdf.name, 34))} (${pdf.size_mb} MB)</a>`
+  ).join('');
+  const portalBtn = p.portal_resmi
+    ? `<a class="peng-btn" href="${escapeHtml(p.portal_resmi)}" target="_blank" rel="noopener">🌐 Portal Resmi</a>`
+    : '';
+  return `
+  <div class="peng-banner">
+    <div>
+      <div style="font-weight:800;font-size:.92rem;">📢 Pengumuman Resmi: ${escapeHtml(p.instansi)}</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-top:.2rem;">
+        ${p.nomor_pengumuman ? `No: <strong>${escapeHtml(p.nomor_pengumuman)}</strong> · ` : ''}
+        ${p.ipk_min ? `IPK Min: <strong>${escapeHtml(p.ipk_min)}</strong> · ` : ''}
+        ${p.usia_ringkas ? `Usia: <strong>${escapeHtml(p.usia_ringkas)}</strong> · ` : ''}
+        ${p.jadwal_pendaftaran ? `Daftar: <strong>${escapeHtml(p.jadwal_pendaftaran)}</strong>` : (!p.text_extracted ? 'PDF pengumuman hasil scan (buka langsung di Google Drive)' : '')}
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;">
+      ${pdfBtns}
+      ${portalBtn}
+    </div>
+  </div>`;
+}
+
+function setPengSearch(val) {
+  pengSearch = val;
+  const grid = document.getElementById('peng-grid-wrap');
+  if (grid) grid.innerHTML = renderPengumumanCards();
+}
+
+function renderPengumumanCards() {
+  const stats = getInstansiStatsMap();
+  const q = pengSearch.toLowerCase().trim();
+  const items = PENGUMUMAN.filter(p => {
+    if (!q) return true;
+    const hay = `${p.instansi} ${p.singkatan} ${p.nomor_pengumuman || ''} ${p.kepmenpanrb || ''} ${(p.tahapan_terdeteksi || []).join(' ')}`.toLowerCase();
+    return hay.includes(q);
+  });
+  if (items.length === 0) {
+    return '<div class="empty"><div class="icon">📢</div><p>Tidak ada instansi yang cocok dengan pencarian.</p></div>';
+  }
+  return `<div class="peng-grid">${items.map(p => {
+    const st = stats[p.instansi] || { count: 0, quota: 0 };
+    const statusBadge = st.count > 0
+      ? `<span class="meta-tag comp-low">✅ ${st.count.toLocaleString('id-ID')} titik · ${st.quota.toLocaleString('id-ID')} kuota</span>`
+      : (p.pdfs && p.pdfs.length > 0
+          ? `<span class="meta-tag comp-mid">📄 PDF Tersedia (Belum di SSCASN)</span>`
+          : `<span class="meta-tag">⏳ Folder Drive Kosong</span>`);
+    const tags = (p.tahapan_terdeteksi || []).map(t => `<span class="meta-tag">${escapeHtml(t)}</span>`).join('');
+    const pdfBtns = (p.pdfs || []).map(pdf =>
+      `<a class="peng-btn primary" href="${escapeHtml(pdf.url)}" target="_blank" rel="noopener">📄 ${escapeHtml(truncate(pdf.name, 26))} (${pdf.size_mb} MB)</a>`
+    ).join('');
+    const portalBtn = p.portal_resmi
+      ? `<a class="peng-btn" href="${escapeHtml(p.portal_resmi)}" target="_blank" rel="noopener">🌐 Portal</a>`
+      : '';
+    const filterBtn = st.count > 0
+      ? `<button type="button" class="peng-btn" onclick="filterByInstansi(${JSON.stringify(p.instansi).replace(/"/g, '&quot;')})">🔍 Lihat Formasi</button>`
+      : '';
+    const folderBtn = `<a class="peng-btn" href="${escapeHtml(p.folder_url)}" target="_blank" rel="noopener">📁 Folder Drive</a>`;
+    return `
+    <div class="peng-card">
+      <div class="peng-head">
+        <div>
+          <div class="peng-title">${escapeHtml(p.instansi)}</div>
+          <div class="peng-sub">${escapeHtml(p.singkatan)}${p.pdf_pages ? ` · ${p.pdf_pages} hlm PDF` : ''}</div>
+        </div>
+        ${statusBadge}
+      </div>
+      <div class="peng-meta">
+        ${p.nomor_pengumuman ? `<div><strong>Nomor:</strong> ${escapeHtml(p.nomor_pengumuman)}</div>` : ''}
+        ${p.kepmenpanrb ? `<div><strong>Dasar:</strong> ${escapeHtml(p.kepmenpanrb)}</div>` : ''}
+        ${p.jadwal_pendaftaran ? `<div><strong>Pendaftaran:</strong> ${escapeHtml(p.jadwal_pendaftaran)}</div>` : ''}
+        ${p.ipk_min ? `<div><strong>IPK Minimal:</strong> ${escapeHtml(p.ipk_min)}</div>` : ''}
+        ${p.usia_ringkas ? `<div><strong>Usia:</strong> ${escapeHtml(p.usia_ringkas)}</div>` : ''}
+        ${!p.text_extracted && p.pdfs && p.pdfs.length ? `<div style="color:var(--muted);font-style:italic;">PDF berupa dokumen scan — buka file PDF di bawah untuk membaca rincian pengumuman.</div>` : ''}
+      </div>
+      ${tags ? `<div class="peng-tags">${tags}</div>` : ''}
+      <div class="peng-actions">
+        ${pdfBtns}
+        ${filterBtn}
+        ${portalBtn}
+        ${folderBtn}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderPengumumanView() {
+  const withPdf = PENGUMUMAN.filter(p => p.pdfs && p.pdfs.length > 0).length;
+  const withText = PENGUMUMAN.filter(p => p.text_extracted).length;
+  return `
+  <div class="panel-card" style="margin-bottom:.9rem;">
+    <h4>📢 Pengumuman Resmi Instansi CPNS 2026 (${PENGUMUMAN.length} Instansi)</h4>
+    <p class="panel-sub">Ringkasan informasi dari folder Google Drive <strong>FORMASI KEMENTRIAN</strong> (${withPdf} instansi memiliki PDF pengumuman, ${withText} berhasil diekstrak otomatis).</p>
+    <div class="peng-toolbar">
+      <input type="text" class="peng-search" placeholder="Cari nama instansi, singkatan, nomor pengumuman, atau tahapan (mis. Wawancara, Kesamaptaan)..." value="${escapeHtml(pengSearch)}" oninput="setPengSearch(this.value)">
+    </div>
+  </div>
+  <div id="peng-grid-wrap">${renderPengumumanCards()}</div>`;
+}
+
+function pickCalcFavorite(quotaVal) {
+  if (!quotaVal) return;
+  document.getElementById('c-kuota').value = quotaVal;
+  updateCalculatorResults();
+}
+
+function clampNum(v, min, max, fallback) {
+  const n = Number(v);
+  if (Number.isNaN(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+function updateCalculatorResults() {
+  const jalurEl = document.getElementById('c-jalur');
+  if (!jalurEl) return;
+
+  calcState.jalur = jalurEl.value;
+  calcState.twk = clampNum(document.getElementById('c-twk').value, 0, 150, 0);
+  calcState.tiu = clampNum(document.getElementById('c-tiu').value, 0, 175, 0);
+  calcState.tkp = clampNum(document.getElementById('c-tkp').value, 0, 225, 0);
+  calcState.skb = clampNum(document.getElementById('c-skb').value, 0, 100, 0);
+  calcState.kuota = Math.max(1, parseInt(document.getElementById('c-kuota').value) || 1);
+  calcState.pelamar = Math.max(1, parseInt(document.getElementById('c-pelamar').value) || 1);
+
+  const totalSkd = calcState.twk + calcState.tiu + calcState.tkp;
+  const skdScaled100 = (totalSkd / 550) * 100;
+  const skd40 = (totalSkd / 550) * 40;
+  const skb60 = (calcState.skb / 100) * 60;
+  const finalScore = skd40 + skb60;
+
+  let pass = false;
+  let details = [];
+  if (calcState.jalur === 'UMUM') {
+    const okTwk = calcState.twk >= 65;
+    const okTiu = calcState.tiu >= 80;
+    const okTkp = calcState.tkp >= 166;
+    pass = okTwk && okTiu && okTkp;
+    details = [
+      `${okTwk ? '✅' : '❌'} TWK ${calcState.twk}/65`,
+      `${okTiu ? '✅' : '❌'} TIU ${calcState.tiu}/80`,
+      `${okTkp ? '✅' : '❌'} TKP ${calcState.tkp}/166`,
+    ];
+  } else if (calcState.jalur === 'CUMLAUDE') {
+    const okTot = totalSkd >= 311;
+    const okTiu = calcState.tiu >= 85;
+    pass = okTot && okTiu;
+    details = [
+      `${okTot ? '✅' : '❌'} Total SKD ${totalSkd}/311`,
+      `${okTiu ? '✅' : '❌'} TIU ${calcState.tiu}/85`,
+    ];
+  } else {
+    const okTot = totalSkd >= 286;
+    const okTiu = calcState.tiu >= 60;
+    pass = okTot && okTiu;
+    details = [
+      `${okTot ? '✅' : '❌'} Total SKD ${totalSkd}/286`,
+      `${okTiu ? '✅' : '❌'} TIU ${calcState.tiu}/60`,
+    ];
+  }
+
+  document.getElementById('calc-skd-output').innerHTML = `
+    <div class="calc-status ${pass ? 'pass' : 'fail'}">
+      ${pass ? '✅ MEMENUHI PASSING GRADE SKD' : '❌ BELUM MEMENUHI PASSING GRADE SKD'} (${escapeHtml(calcState.jalur)})<br>
+      <span style="font-weight:500;">${details.join(' &nbsp;•&nbsp; ')}</span>
+    </div>
+    <div class="calc-res-grid">
+      <div class="chg-box"><strong>${totalSkd} / 550</strong><span>Total SKD (${skdScaled100.toFixed(1)}%)</span></div>
+      <div class="chg-box"><strong>${skd40.toFixed(2)}</strong><span>Bobot SKD (40%)</span></div>
+      <div class="chg-box"><strong>${skb60.toFixed(2)}</strong><span>Bobot SKB (60%)</span></div>
+      <div class="chg-box"><strong>${finalScore.toFixed(2)}</strong><span>Nilai Akhir Integrasi (/ 100)</span></div>
+    </div>
+  `;
+
+  const skbSlots = calcState.kuota * 3;
+  const ratio = calcState.pelamar / calcState.kuota;
+  const skbChance = Math.min(100, (skbSlots / calcState.pelamar) * 100);
+  const finalChance = Math.min(100, (calcState.kuota / calcState.pelamar) * 100);
+
+  document.getElementById('calc-chance-output').innerHTML = `
+    <div class="calc-res-grid">
+      <div class="chg-box"><strong>${skbSlots.toLocaleString('id-ID')} org</strong><span>Lolos ke SKB (3× Kuota)</span></div>
+      <div class="chg-box"><strong>1 : ${ratio.toFixed(1)}</strong><span>Rasio Keketatan Akhir</span></div>
+      <div class="chg-box"><strong>${skbChance.toFixed(1)}%</strong><span>Peluang Masuk SKB</span></div>
+      <div class="chg-box"><strong>${finalChance.toFixed(1)}%</strong><span>Peluang Lolos CPNS</span></div>
+    </div>
+  `;
+}
+
+// ───── FAVORITES & COMPARE ─────
+function toggleFavorite(id) {
+  if (favoriteIds.has(id)) favoriteIds.delete(id);
+  else favoriteIds.add(id);
+  saveState();
+  render();
+}
+
+function toggleCompare(id) {
+  const idx = compareIds.indexOf(id);
+  if (idx >= 0) {
+    compareIds.splice(idx, 1);
+  } else {
+    if (compareIds.length >= 4) {
+      alert('Maksimal 4 formasi dapat dibandingkan sekaligus.');
+      return;
+    }
+    compareIds.push(id);
+  }
+  saveState();
+  updateCompareBar();
+  render();
+}
+
+function clearCompare() {
+  compareIds = [];
+  saveState();
+  updateCompareBar();
+  render();
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById('compare-bar');
+  const info = document.getElementById('compare-bar-info');
+  if (compareIds.length === 0) {
+    bar.classList.remove('open');
+  } else {
+    bar.classList.add('open');
+    info.textContent = `⚖️ ${compareIds.length}/4 formasi dipilih untuk dibandingkan`;
+  }
+}
+
+function openCompareModal() {
+  const items = compareIds.map(id => CPNS_DATA.find(x => x.id === id)).filter(Boolean);
+  if (items.length === 0) return;
+
+  const box = document.getElementById('modal-box');
+  box.classList.add('wide');
+
+  const rows = [
+    { label: 'Instansi', render: x => `<strong>${escapeHtml(x.instansi)}</strong>` },
+    { label: 'Jenis Formasi', render: x => escapeHtml(x.jenis_formasi) },
+    { label: 'Kuota', render: x => `<strong>${(x.jumlah||0).toLocaleString('id-ID')}</strong> orang` },
+    { label: 'Maks. Lolos SKB (3×)', render: x => `${((x.jumlah||0)*3).toLocaleString('id-ID')} orang` },
+    { label: 'Gaji / Penghasilan', render: x => `<strong>${formatSalaryRange(x)}</strong>` },
+    { label: 'Jurusan Diterima', render: x => {
+      const mc = getMajorCount(x);
+      return `${mc} prodi` + (mc <= 8 ? ' 🎯' : mc > 15 ? ' ⚠️' : '');
+    }},
+    { label: 'Rasio Kuota / Jurusan', render: x => ((x.jumlah||0) / Math.max(1, getMajorCount(x))).toFixed(2) },
+    { label: 'Batas Usia', render: x => `${x.usia_min} – ${x.usia_max} tahun` },
+    { label: 'Syarat Dokumen', render: x => {
+      const tags = (x.syarat_tags || []);
+      return `${x.persyaratan_count || 0} berkas` + (tags.length ? `<br><span style="font-size:.75rem;color:#be123c;">${escapeHtml(tags.join(', '))}</span>` : '<br><span style="font-size:.75rem;color:#0e7490;">Berkas standar</span>');
+    }},
+    { label: 'Lokasi Penempatan', render: x => `<span style="font-size:.78rem;">${escapeHtml(x.lokasi_formasi)}</span>` },
+    { label: 'Catatan &amp; Berkas', render: x => {
+      const txt = ((notesMap[x.id] || {}).text || '').trim();
+      const ck = getChecklistStats(x);
+      return `☑️ ${ck.done}/${ck.total} berkas siap` + (txt ? `<br><span style="font-size:.78rem;color:var(--muted);">${escapeHtml(txt)}</span>` : '');
+    }},
+  ];
+
+  document.getElementById('modal-content').innerHTML = `
+    <p class="modal-title">⚖️ Perbandingan ${items.length} Formasi Pilihan</p>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:.3rem;margin-bottom:.9rem;">Bandingkan peluang kuota, gaji, jumlah pesaing jurusan, dan syarat khususnya sebelum submit 1 pilihan di SSCASN.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Aspek</th>
+            ${items.map(x => `<th>${escapeHtml(x.nama_jabatan)}<br><button type="button" class="card-btn" style="margin-top:.35rem;font-size:.7rem;padding:.15rem .45rem;min-height:26px;" onclick="removeCompareFromModal('${x.id}')">✕ Hapus</button></th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td><strong>${r.label}</strong></td>
+              ${items.map(x => `<td>${r.render(x)}</td>`).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+    <a class="btn-daftar" href="https://sscasn.bkn.go.id/daftar-formasi" target="_blank" rel="noopener">
+      🚀 Buka SSCASN BKN
+    </a>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function removeCompareFromModal(id) {
+  compareIds = compareIds.filter(x => x !== id);
+  saveState();
+  updateCompareBar();
+  render();
+  if (compareIds.length === 0) closeModal();
+  else openCompareModal();
+}
+
+// ───── PAGINATION ─────
+function renderPagination(total) {
+  const el = document.getElementById('pagination');
+  if (total <= 1) { el.innerHTML = ''; return; }
+
+  let html = `<button class="page-btn" onclick="goPage(${page-1})" ${page<=1?'disabled':''}>‹ Prev</button>`;
+  const range = [];
+  for (let i = Math.max(1,page-2); i <= Math.min(total,page+2); i++) range.push(i);
+  if (range[0] > 1) { html += `<button class="page-btn" onclick="goPage(1)">1</button>`; if(range[0]>2) html += `<span style="padding:.4rem">…</span>`; }
+  range.forEach(i => {
+    html += `<button class="page-btn ${i===page?'active':''}" onclick="goPage(${i})">${i}</button>`;
+  });
+  if (range[range.length-1] < total) {
+    if(range[range.length-1]<total-1) html += `<span style="padding:.4rem">…</span>`;
+    html += `<button class="page-btn" onclick="goPage(${total})">${total}</button>`;
+  }
+  html += `<button class="page-btn" onclick="goPage(${page+1})" ${page>=total?'disabled':''}>Next ›</button>`;
+  el.innerHTML = html;
+}
+
+function goPage(p) {
+  page = p;
+  render();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ───── APPLY / RESET ─────
+const FILTER_IDS = ['f-jenjang','f-jurusan','f-search','f-instansi','f-lokasi','f-jenis','f-jabatan-kat','f-gaji','f-syarat','f-usia','f-kuota','f-max-majors'];
+
+function updateFilterIndicators(count) {
+  const activeCount = FILTER_IDS.filter(id => document.getElementById(id).value.trim() !== '').length;
+  const applyBtn = document.getElementById('btn-apply');
+  if (applyBtn) {
+    applyBtn.textContent = `✅ Terapkan Filter (${count.toLocaleString('id-ID')})`;
+  }
+  const mobLabel = document.getElementById('mobile-filter-label');
+  if (mobLabel) {
+    mobLabel.textContent = activeCount > 0
+      ? `🔍 Filter & Cari Formasi (${activeCount} aktif)`
+      : '🔍 Filter & Cari Formasi';
+  }
+}
+
+function applyFilterAction() {
+  closeJurusanMenu();
+  page = 1;
+  render();
+  const panel = document.getElementById('filter-panel');
+  const btn = document.getElementById('mobile-filter-toggle');
+  if (window.innerWidth <= 1024 && panel.classList.contains('open')) {
+    panel.classList.remove('open');
+    btn.classList.remove('open');
+  }
+  const tabs = document.querySelector('.view-tabs');
+  if (tabs) tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resetFilters() {
+  FILTER_IDS.forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  populateJurusanDropdown();
+  page = 1;
+  render();
+}
+
+// ───── DETAIL MODAL ─────
+function showDetail(id) {
+  const x = CPNS_DATA.find(d => d.id === id);
+  if (!x) return;
+  document.getElementById('modal-box').classList.remove('wide');
+
+  const jenjang = document.getElementById('f-jenjang').value;
+  const jurusanQuery = document.getElementById('f-jurusan').value.toLowerCase().trim();
+  const matchedList = getMatchedPendidikan(x, jenjang, jurusanQuery);
+  const mc = getMajorCount(x);
+  const khusus = x.syarat_khusus || [];
+  const tags = x.syarat_tags || [];
+  const isFav = favoriteIds.has(x.id);
+  const isCmp = compareIds.includes(x.id);
+
+  document.getElementById('modal-content').innerHTML = `
+    <p class="modal-title">${escapeHtml(x.nama_jabatan)}</p>
+    ${matchedList.length ? `
+    <div style="margin:.5rem 0;font-size:.82rem;padding:.5rem .75rem;border-radius:8px;background:#dcfce7;color:#15803d;font-weight:600;">
+      🔎 Cocok filter pendidikan: <strong>${escapeHtml(matchedList.join(', '))}</strong>
+    </div>` : ''}
+
+    <div class="modal-actions">
+      <button type="button" class="card-btn ${isFav ? 'fav-on' : ''}" onclick="toggleFavorite('${x.id}'); showDetail('${x.id}')">
+        ${isFav ? '★ Tersimpan di Favorit' : '☆ Simpan ke Favorit'}
+      </button>
+      <button type="button" class="card-btn ${isCmp ? 'cmp-on' : ''}" onclick="toggleCompare('${x.id}'); showDetail('${x.id}')">
+        ${isCmp ? '✓ Masuk Daftar Bandingkan' : '⚖️ Tambah ke Bandingkan'}
+      </button>
+    </div>
+
+    <div class="modal-section">
+      <h4>📋 Info Formasi</h4>
+      <p><strong>Instansi</strong>: ${escapeHtml(x.instansi)}</p>
+      <p><strong>Kategori Jabatan</strong>: ${getKategoriJabatan(x) === 'JF' ? 'Jabatan Fungsional (JF)' : 'Jabatan Pelaksana / Non-Fungsional (JP)'}</p>
+      <p><strong>Event</strong>: ${escapeHtml(x.nama_event)}</p>
+      <p><strong>Jenis Formasi</strong>: ${escapeHtml(x.jenis_formasi)}</p>
+      <p><strong>Kuota</strong>: ${(x.jumlah||0).toLocaleString('id-ID')} orang (lolos ke SKB maks. ${((x.jumlah||0)*3).toLocaleString('id-ID')} orang)</p>
+      <p><strong>Jurusan yang Diterima</strong>: ${mc} program studi</p>
+    </div>
+
+    <div class="modal-section">
+      <h4>📍 Lokasi, Usia &amp; Gaji</h4>
+      <p><strong>Lokasi</strong>: ${escapeHtml(x.lokasi_formasi)}</p>
+      <p><strong>Batas Usia</strong>: ${x.usia_min} – ${x.usia_max} tahun</p>
+      <p><strong>Gaji/Penghasilan</strong>: ${formatSalaryRange(x)}</p>
+    </div>
+
+    <div class="modal-section">
+      <h4>🎓 Kualifikasi Pendidikan</h4>
+      <p>${escapeHtml(x.nama_pendidikan || 'Tidak tercantum')}</p>
+    </div>
+
+    <div class="modal-section">
+      <h4>📝 Catatan Pribadi <span id="note-saved-status" style="font-weight:500;text-transform:none;color:var(--accent2);"></span></h4>
+      <textarea class="note-box" id="detail-note" placeholder="Tulis catatanmu di sini (mis. Prioritas #1, dekat domisili, skor TOEFL cukup)..." oninput="saveDetailNote('${x.id}', this.value)">${escapeHtml((notesMap[x.id] || {}).text || '')}</textarea>
+    </div>
+
+    <div class="modal-section">
+      <h4>✅ Checklist Persiapan Berkas (${getChecklistStats(x).done}/${getChecklistStats(x).total} siap${tags.length ? ' — ' + escapeHtml(tags.join(', ')) : ''})</h4>
+      <div class="checklist-wrap">
+        ${getAllDocItems(x).map((docText, idx) => {
+          const checked = Boolean(((notesMap[x.id] || {}).checks || {})['d' + idx]);
+          return `<label class="checklist-item ${checked ? 'done' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDetailDoc('${x.id}', 'd${idx}', this)" />
+            <span>${escapeHtml(docText)}</span>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <a class="btn-daftar" href="https://sscasn.bkn.go.id/daftar-formasi" target="_blank" rel="noopener">
+      🚀 Daftar di SSCASN BKN
+    </a>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function saveDetailNote(id, val) {
+  if (!notesMap[id]) notesMap[id] = { text: '', checks: {} };
+  notesMap[id].text = val;
+  if (!notesMap[id].text.trim() && Object.values(notesMap[id].checks || {}).every(v => !v)) {
+    delete notesMap[id];
+  }
+  saveNotes();
+  const st = document.getElementById('note-saved-status');
+  if (st) st.textContent = '• Tersimpan';
+  render();
+}
+
+function toggleDetailDoc(id, docKey, checkboxEl) {
+  if (!notesMap[id]) notesMap[id] = { text: '', checks: {} };
+  if (!notesMap[id].checks) notesMap[id].checks = {};
+  notesMap[id].checks[docKey] = checkboxEl.checked;
+  const label = checkboxEl.closest('.checklist-item');
+  if (label) label.classList.toggle('done', checkboxEl.checked);
+  if (!notesMap[id].text.trim() && Object.values(notesMap[id].checks).every(v => !v)) {
+    delete notesMap[id];
+  }
+  saveNotes();
+  const item = CPNS_DATA.find(d => d.id === id);
+  if (item) {
+    const h4 = checkboxEl.closest('.modal-section').querySelector('h4');
+    const tags = item.syarat_tags || [];
+    const ck = getChecklistStats(item);
+    if (h4) {
+      h4.textContent = `✅ Checklist Persiapan Berkas (${ck.done}/${ck.total} siap${tags.length ? ' — ' + tags.join(', ') : ''})`;
+    }
+  }
+  render();
+}
+
+function toggleMobileFilter() {
+  const panel = document.getElementById('filter-panel');
+  const btn = document.getElementById('mobile-filter-toggle');
+  const isOpen = panel.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.getElementById('modal-box').classList.remove('wide');
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal();
+    closeJurusanMenu();
+  }
+});
+
+// ───── PWA SERVICE WORKER & INSTALL ─────
+let deferredInstallPrompt = null;
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (!isStandalone) {
+    document.getElementById('btn-install').classList.add('show');
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  document.getElementById('btn-install').classList.remove('show');
+});
+
+if (isIOS && !isStandalone) {
+  document.getElementById('btn-install').classList.add('show');
+}
+
+async function installApp() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') {
+      document.getElementById('btn-install').classList.remove('show');
+    }
+    deferredInstallPrompt = null;
+    return;
+  }
+  if (isIOS) {
+    document.getElementById('modal-box').classList.remove('wide');
+    document.getElementById('modal-content').innerHTML = `
+      <p class="modal-title">📲 Pasang Aplikasi di iPhone / iPad</p>
+      <div class="modal-section">
+        <p>Untuk menjadikan web ini sebagai aplikasi di layar utama iPhone/iPad:</p>
+        <ol style="padding-left:1.25rem;margin-top:.6rem;line-height:1.7;font-size:.9rem;">
+          <li>Pastikan dibuka di <strong>Safari</strong>.</li>
+          <li>Ketuk tombol <strong>Bagikan (Share) ⬆️</strong> di bar bawah/atas Safari.</li>
+          <li>Pilih <strong>"Tambahkan ke Layar Utama" (Add to Home Screen)</strong>.</li>
+          <li>Ketuk <strong>Tambah (Add)</strong> — ikon <strong>CPNS 2026</strong> akan muncul seperti aplikasi mobile!</li>
+        </ol>
+      </div>
+    `;
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW reg failed:', err));
+  });
+}
+
+// ───── DARK MODE ─────
+function syncThemeUI() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const btn = document.getElementById('btn-theme');
+  if (btn) {
+    btn.textContent = isDark ? '☀️' : '🌙';
+    btn.title = isDark ? 'Pindah ke Light Mode' : 'Pindah ke Dark Mode';
+  }
+  const meta = document.getElementById('meta-theme-color');
+  if (meta) meta.setAttribute('content', isDark ? '#082f49' : '#1270a0');
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  if (next === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  else document.documentElement.removeAttribute('data-theme');
+  try { localStorage.setItem('cpns_2026_theme', next); } catch {}
+  syncThemeUI();
+}
+
+syncThemeUI();
+init();
+</script>
+</body>
+</html>

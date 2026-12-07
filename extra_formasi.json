@@ -1,0 +1,173 @@
+[
+  {
+    "id": "manual-bps-2026-prakom-umum",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "instansi": "Badan Pusat Statistik",
+    "jenis_formasi": "UMUM",
+    "nama_jabatan": "Pranata Komputer Ahli Pertama",
+    "nama_pendidikan": "",
+    "lokasi_formasi": "Seluruh Wilayah NKRI (Rincian unit penempatan pada Lampiran 1 belum tersedia di PDF)",
+    "jumlah": 243,
+    "usia_min": 18,
+    "usia_max": 35,
+    "penghasilan_min": 6791100,
+    "penghasilan_max": 9414528,
+    "is_disabilitas": null,
+    "persyaratan_count": 8,
+    "syarat_tags": [
+      "Penempatan/Mutasi"
+    ],
+    "syarat_khusus": [
+      "Sumber: Pengumuman BPS No. B-2/02000/KP.100/2026 (29 Nov 2026), KepmenPANRB No. 644 Tahun 2026.",
+      "IPK minimal 2,75 skala 4,00; akreditasi perguruan tinggi dan/atau program studi pada BAN-PT saat kelulusan (unggah bukti akreditasi PDF).",
+      "Bersedia ditempatkan di Badan Pusat Statistik di seluruh wilayah Negara Kesatuan Republik Indonesia.",
+      "Dapat mengoperasikan komputer dan mampu bekerja dalam mobilitas yang tinggi.",
+      "Surat Lamaran ditujukan ke Kepala BPS c.q. Ketua Panitia Seleksi Pengadaan ASN BPS T.A. 2026 di Jakarta (bermeterai) & scan Transkrip Nilai asli berwarna.",
+      "Seleksi: SKD CAT BKN (bobot 40%) & SKB CAT BKN (bobot 60%); pendaftaran 27 Nov s.d. 21 Des 2026.",
+      "Catatan: Lampiran 1 (rincian unit penempatan & kualifikasi pendidikan spesifik) belum terlampir pada PDF 9 halaman ini; pantau casn.bps.go.id / sscasn.bkn.go.id."
+    ]
+  },
+  {
+    "id": "manual-bps-2026-prakom-disabilitas",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "instansi": "Badan Pusat Statistik",
+    "jenis_formasi": "PENYANDANG DISABILITAS",
+    "nama_jabatan": "Pranata Komputer Ahli Pertama",
+    "nama_pendidikan": "",
+    "lokasi_formasi": "Seluruh Wilayah NKRI (Rincian unit penempatan pada Lampiran 1 belum tersedia di PDF)",
+    "jumlah": 34,
+    "usia_min": 18,
+    "usia_max": 35,
+    "penghasilan_min": 6791100,
+    "penghasilan_max": 9414528,
+    "is_disabilitas": 1,
+    "persyaratan_count": 10,
+    "syarat_tags": [
+      "Penempatan/Mutasi"
+    ],
+    "syarat_khusus": [
+      "Sumber: Pengumuman BPS No. B-2/02000/KP.100/2026 (29 Nov 2026), KepmenPANRB No. 644 Tahun 2026.",
+      "Khusus Penyandang Disabilitas: Melampirkan surat keterangan resmi dokter RS pemerintah/Puskesmas yang menerangkan jenis dan derajat kedisabilitasan (PDF).",
+      "Khusus Penyandang Disabilitas: Menyampaikan link video singkat maksimal 10 menit (aktivitas sesuai jabatan, kondisi fisik visual, komunikasi, mengoperasikan komputer; contoh: s.bps.go.id/disabilitasbps2026).",
+      "IPK minimal 2,75 skala 4,00; akreditasi perguruan tinggi dan/atau program studi pada BAN-PT saat kelulusan (unggah bukti akreditasi PDF).",
+      "Bersedia ditempatkan di Badan Pusat Statistik di seluruh wilayah Negara Kesatuan Republik Indonesia.",
+      "Dapat mengoperasikan komputer dan mampu bekerja dalam mobilitas yang tinggi.",
+      "Seleksi: SKD CAT BKN (bobot 40%) & SKB CAT BKN (bobot 60%); pendaftaran 27 Nov s.d. 21 Des 2026.",
+      "Catatan: Lampiran 1 (rincian unit penempatan & kualifikasi pendidikan spesifik) belum terlampir pada PDF 9 halaman ini; pantau casn.bps.go.id / sscasn.bkn.go.id."
+    ]
+  },
+  {
+    "id": "manual-bps-2026-prakom-papua",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "instansi": "Badan Pusat Statistik",
+    "jenis_formasi": "PUTRA/PUTRI PAPUA",
+    "nama_jabatan": "Pranata Komputer Ahli Pertama",
+    "nama_pendidikan": "",
+    "lokasi_formasi": "Seluruh Wilayah NKRI (Rincian unit penempatan pada Lampiran 1 belum tersedia di PDF)",
+    "jumlah": 6,
+    "usia_min": 18,
+    "usia_max": 35,
+    "penghasilan_min": 6791100,
+    "penghasilan_max": 9414528,
+    "is_disabilitas": null,
+    "persyaratan_count": 9,
+    "syarat_tags": [
+      "Penempatan/Mutasi"
+    ],
+    "syarat_khusus": [
+      "Sumber: Pengumuman BPS No. B-2/02000/KP.100/2026 (29 Nov 2026), KepmenPANRB No. 644 Tahun 2026.",
+      "Khusus Putra/Putri Papua: Keturunan Papua berdasarkan garis keturunan bapak dan/atau ibu asli Papua (akta kelahiran/surat keterangan lahir + surat keterangan kepala desa/kepala suku).",
+      "IPK minimal 2,75 skala 4,00; akreditasi perguruan tinggi dan/atau program studi pada BAN-PT saat kelulusan (unggah bukti akreditasi PDF).",
+      "Bersedia ditempatkan di Badan Pusat Statistik di seluruh wilayah Negara Kesatuan Republik Indonesia.",
+      "Dapat mengoperasikan komputer dan mampu bekerja dalam mobilitas yang tinggi.",
+      "Seleksi: SKD CAT BKN (bobot 40%) & SKB CAT BKN (bobot 60%); pendaftaran 27 Nov s.d. 21 Des 2026.",
+      "Catatan: Lampiran 1 (rincian unit penempatan & kualifikasi pendidikan spesifik) belum terlampir pada PDF 9 halaman ini; pantau casn.bps.go.id / sscasn.bkn.go.id."
+    ]
+  },
+  {
+    "id": "manual-bps-2026-statistisi-umum",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "instansi": "Badan Pusat Statistik",
+    "jenis_formasi": "UMUM",
+    "nama_jabatan": "Statistisi Ahli Pertama",
+    "nama_pendidikan": "",
+    "lokasi_formasi": "Seluruh Wilayah NKRI (Rincian unit penempatan pada Lampiran 1 belum tersedia di PDF)",
+    "jumlah": 6367,
+    "usia_min": 18,
+    "usia_max": 35,
+    "penghasilan_min": 6791100,
+    "penghasilan_max": 9414528,
+    "is_disabilitas": null,
+    "persyaratan_count": 8,
+    "syarat_tags": [
+      "Penempatan/Mutasi"
+    ],
+    "syarat_khusus": [
+      "Sumber: Pengumuman BPS No. B-2/02000/KP.100/2026 (29 Nov 2026), KepmenPANRB No. 644 Tahun 2026.",
+      "IPK minimal 2,75 skala 4,00; akreditasi perguruan tinggi dan/atau program studi pada BAN-PT saat kelulusan (unggah bukti akreditasi PDF).",
+      "Bersedia ditempatkan di Badan Pusat Statistik di seluruh wilayah Negara Kesatuan Republik Indonesia.",
+      "Dapat mengoperasikan komputer dan mampu bekerja dalam mobilitas yang tinggi.",
+      "Surat Lamaran ditujukan ke Kepala BPS c.q. Ketua Panitia Seleksi Pengadaan ASN BPS T.A. 2026 di Jakarta (bermeterai) & scan Transkrip Nilai asli berwarna.",
+      "Seleksi: SKD CAT BKN (bobot 40%) & SKB CAT BKN (bobot 60%); pendaftaran 27 Nov s.d. 21 Des 2026.",
+      "Catatan: Lampiran 1 (rincian unit penempatan & kualifikasi pendidikan spesifik) belum terlampir pada PDF 9 halaman ini; pantau casn.bps.go.id / sscasn.bkn.go.id."
+    ]
+  },
+  {
+    "id": "manual-bps-2026-statistisi-disabilitas",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "instansi": "Badan Pusat Statistik",
+    "jenis_formasi": "PENYANDANG DISABILITAS",
+    "nama_jabatan": "Statistisi Ahli Pertama",
+    "nama_pendidikan": "",
+    "lokasi_formasi": "Seluruh Wilayah NKRI (Rincian unit penempatan pada Lampiran 1 belum tersedia di PDF)",
+    "jumlah": 114,
+    "usia_min": 18,
+    "usia_max": 35,
+    "penghasilan_min": 6791100,
+    "penghasilan_max": 9414528,
+    "is_disabilitas": 1,
+    "persyaratan_count": 10,
+    "syarat_tags": [
+      "Penempatan/Mutasi"
+    ],
+    "syarat_khusus": [
+      "Sumber: Pengumuman BPS No. B-2/02000/KP.100/2026 (29 Nov 2026), KepmenPANRB No. 644 Tahun 2026.",
+      "Khusus Penyandang Disabilitas: Melampirkan surat keterangan resmi dokter RS pemerintah/Puskesmas yang menerangkan jenis dan derajat kedisabilitasan (PDF).",
+      "Khusus Penyandang Disabilitas: Menyampaikan link video singkat maksimal 10 menit (aktivitas sesuai jabatan, kondisi fisik visual, komunikasi, mengoperasikan komputer; contoh: s.bps.go.id/disabilitasbps2026).",
+      "IPK minimal 2,75 skala 4,00; akreditasi perguruan tinggi dan/atau program studi pada BAN-PT saat kelulusan (unggah bukti akreditasi PDF).",
+      "Bersedia ditempatkan di Badan Pusat Statistik di seluruh wilayah Negara Kesatuan Republik Indonesia.",
+      "Dapat mengoperasikan komputer dan mampu bekerja dalam mobilitas yang tinggi.",
+      "Seleksi: SKD CAT BKN (bobot 40%) & SKB CAT BKN (bobot 60%); pendaftaran 27 Nov s.d. 21 Des 2026.",
+      "Catatan: Lampiran 1 (rincian unit penempatan & kualifikasi pendidikan spesifik) belum terlampir pada PDF 9 halaman ini; pantau casn.bps.go.id / sscasn.bkn.go.id."
+    ]
+  },
+  {
+    "id": "manual-bps-2026-statistisi-papua",
+    "nama_event": "Seleksi CASN Nasional 2026",
+    "instansi": "Badan Pusat Statistik",
+    "jenis_formasi": "PUTRA/PUTRI PAPUA",
+    "nama_jabatan": "Statistisi Ahli Pertama",
+    "nama_pendidikan": "",
+    "lokasi_formasi": "Seluruh Wilayah NKRI (Rincian unit penempatan pada Lampiran 1 belum tersedia di PDF)",
+    "jumlah": 521,
+    "usia_min": 18,
+    "usia_max": 35,
+    "penghasilan_min": 6791100,
+    "penghasilan_max": 9414528,
+    "is_disabilitas": null,
+    "persyaratan_count": 9,
+    "syarat_tags": [
+      "Penempatan/Mutasi"
+    ],
+    "syarat_khusus": [
+      "Sumber: Pengumuman BPS No. B-2/02000/KP.100/2026 (29 Nov 2026), KepmenPANRB No. 644 Tahun 2026.",
+      "Khusus Putra/Putri Papua: Keturunan Papua berdasarkan garis keturunan bapak dan/atau ibu asli Papua (akta kelahiran/surat keterangan lahir + surat keterangan kepala desa/kepala suku).",
+      "IPK minimal 2,75 skala 4,00; akreditasi perguruan tinggi dan/atau program studi pada BAN-PT saat kelulusan (unggah bukti akreditasi PDF).",
+      "Bersedia ditempatkan di Badan Pusat Statistik di seluruh wilayah Negara Kesatuan Republik Indonesia.",
+      "Dapat mengoperasikan komputer dan mampu bekerja dalam mobilitas yang tinggi.",
+      "Seleksi: SKD CAT BKN (bobot 40%) & SKB CAT BKN (bobot 60%); pendaftaran 27 Nov s.d. 21 Des 2026.",
+      "Catatan: Lampiran 1 (rincian unit penempatan & kualifikasi pendidikan spesifik) belum terlampir pada PDF 9 halaman ini; pantau casn.bps.go.id / sscasn.bkn.go.id."
+    ]
+  }
+]
+

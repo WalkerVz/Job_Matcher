@@ -1,0 +1,32 @@
+{
+  "name": "CPNS Nasional 2026 — Radar & Analisis Formasi",
+  "short_name": "CPNS 2026",
+  "description": "Aplikasi pencarian, filter, dan analisis peluang formasi CPNS Nasional 2026 resmi dari SSCASN BKN.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1270a0",
+  "theme_color": "#1270a0",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
+
