@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cpns-2026-v10';
+const CACHE_NAME = 'cpns-2026-v11';
 
 const STATIC_ASSETS = [
   './',
